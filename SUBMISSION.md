@@ -1,6 +1,6 @@
-# Degree-twelve isometric log-unit fields: version 1.3
+# Degree-twelve isometric log-unit fields: version 1.4
 
-Prepared on 13 December 2026 for the [public repository](https://github.com/WillyNilsson/isometric-unit-lattices-lean). The immutable version 1.2 baseline is commit `07e12d518418b195e3f5f6452f817813b0a46b71`. This revision preserves its eighteen Lean modules and adds six modules proving the exact matrix formula, the full-unit bridge and equality of the actual regulators.
+Prepared on 13 December 2026 for the [public repository](https://github.com/WillyNilsson/isometric-unit-lattices-lean). The immutable version 1.3 baseline is commit `f1600f35d675316f24d9c144ffa4a9fc833d37e2`. This prose revision preserves all 24 Lean modules and all 31 proof/build inputs. It explains the arbitrary-relative-unit embedding calculation and the cited historical context. The formal matrix, full-unit bridge and actual regulator equality were added in version 1.3.
 
 ## Submission files and replay
 
@@ -15,7 +15,13 @@ The first command checks source digests and all original and independent finite 
 
 ## Completed local evidence
 
-`audit/v1.3/formal-replay.json` and its log record the successful 637.367-second full fresh replay, all 216 theorem axiom reports and unchanged proof/build hashes. `audit/v1.3/AUDIT.md` explains the scope and limitations. The portable finite verifier also passed on the completed source package. These current receipts are not the historical v1.2 run and do not claim a certXiv result.
+`audit/v1.3/formal-replay.json` and its log record the successful 637.367-second full fresh replay, all 216 theorem axiom reports and unchanged proof/build hashes. `audit/v1.3/AUDIT.md` explains the scope and limitations. These historical receipts remain unchanged. Version 1.4 preserves every input to that run; its additional checks concern the revised manuscript, source hashes and portable finite verifier, not a new local Lean replay.
+
+## Observed venue result
+
+The public record for [certxiv:2612.00070v1](https://certxiv.org/abs/certxiv:2612.00070v1) reports TCB-0 at exact commit `f1600f35d675316f24d9c144ffa4a9fc833d37e2`, with declared TCB also TCB-0. Lean job `job-b9173f8a9251` built the root project and passed ordinary `leanchecker` calls covering its 24 modules. That log does not report `--fresh`. The earlier Python job `job-1f91b7f6ad10` earned TCB-2 for the finite check; it is not the final Lean result. The public receipt is retained in `audit/v1.4/venue-v1-record.json`.
+
+The public review's discussion of missing venue replay and a TCB-2 declaration preceded this observed Lean result. Preserve the source commit with every status statement. A new prose submission has its own venue job; no old receipt is represented as a run on a new commit. No verification tier is used as a keyword in the suggested metadata below.
 
 ## Exact formal scope
 
@@ -27,7 +33,7 @@ Dedekind zeta function and class-number equality have written proofs and are not
 
 ## Citation identity
 
-The OpenAI item is identified by its exact title and the pinned GitHub source for the December 2026 release, as printed in the bibliography and `references.bib`. The preview's automated title-search match to a different 2015 publication was rejected; no DOI from that match is attached to this work. PARI/GP is cited at the sentence describing its role as a search aid. Its output is unnecessary for the finite or Lean verification.
+The OpenAI item is identified by its exact title and the pinned GitHub source for the December 2026 release, as printed in the bibliography and `references.bib`. The automated title-search match to Seo's different 2015 publication was rejected; no DOI from that match is attached to this work. This revision confirmed the pinned GitHub file identity but could not read the PDF body through the available primary-source retrieval. Its inherited section-15 locator therefore remains unverified in this bounded citation check. It is motivation only, not a proof premise. `audit/v1.4/PRIMARY_SOURCE_CHECK.md` records exactly which primary passages were read. PARI/GP is cited at its search-aid sentence; the finite and formal checks do not require it.
 
 ## Suggested publication fields
 
@@ -39,10 +45,10 @@ The OpenAI item is identified by its exact title and the pinned GitHub source fo
 
 **Primary subject:** Mathematics, number theory
 
-**Abstract:** Use the version 1.3 abstract in `paper.tex`.
+**Abstract:** Use the abstract in `paper.tex`, unchanged from version 1.3.
 
 **Plain-language summary:** These two number systems have different multiplication structures, yet the lengths and angles formed by logarithms of all their units agree exactly. Their regulators also agree. The example answers Cruz's conjecture about whether this geometry determines a totally real number field.
 
-**Tools and contribution:** Willy Nilsson directed the project. ChatGPT/Codex did the mathematical research, computation, Lean formalization and writing, including the independent certificate audit and this formal extension. Lean and Mathlib check the formal statements. No human expert proof verification or external review is claimed.
+**Tools and contribution:** Willy Nilsson directed the project. ChatGPT/Codex did the mathematical research, computation, Lean formalization and writing, including the independent certificate audit, formal extension and this prose revision. Lean and Mathlib check the formal statements. Public AI review and the venue replay are recorded separately. No human expert proof verification is claimed.
 
-The local replay receipt and certXiv's independent replay are distinct. Venue status or a verification tier should be stated only after observing the venue's own result. The public repository URL above is the submission source; the publishing step should bind the submission to the actual new commit.
+The local full fresh replay and the observed venue replay are distinct. The publishing step should bind this revision to its actual new commit and retain the recorded v1 source/grade as historical evidence.

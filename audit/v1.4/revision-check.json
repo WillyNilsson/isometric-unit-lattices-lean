@@ -1,0 +1,69 @@
+{
+  "artifact_version": "1.4",
+  "revision_kind": "prose and provenance only",
+  "checked_utc": "2026-12-13T21:20:36.256087+00:00",
+  "public_baseline_commit": "f1600f35d675316f24d9c144ffa4a9fc833d37e2",
+  "baseline_public_blobs_matched": 58,
+  "proof_inputs_unchanged": true,
+  "proof_input_count": 31,
+  "lean_module_count": 24,
+  "inputs_manifest_sha256": "eede1864e0ba4a2d43411d24380d0ca7d07490fd705de39c1ef1819b697b06b1",
+  "mathematical_claim_entries_unchanged": true,
+  "abstract_and_main_statements_unchanged": true,
+  "unchanged_programs_and_data": {
+    "verify.py": "8561aa9b8dceebc87cc698bbf121c078924f753b870336081cf7ca1b950b033f",
+    "independent_check.py": "ecdf7ae42a824578a1704d9374dbd70831581457f947d0d5c7479d8340ee6d9d",
+    "compare.py": "cf8234db57a51818e4e20dbb083bd17e01660b031d1509211490280348bfc2c4",
+    "verify_submission.py": "a0ab5f67bcc32344a3fffc5b69edc06e8ba139f7c9d57cb8f224fc9c73846f6e",
+    "certxiv.json": "5f430f73210397732d903e26ab89dfad8b44694dd914e404a154ba7531fe780c",
+    "orthogonal_map.json": "4fa48d3fbfa9960ada3a9e5922184147b5ca00a719b47e30d857e69ad4a7cb57"
+  },
+  "local_lean_replayed_for_this_revision": false,
+  "prior_local_fresh_receipt": "audit/v1.3/formal-replay.json",
+  "observed_venue_receipt": "audit/v1.4/venue-v1-record.json",
+  "manuscript_build": {
+    "command": [
+      "tectonic",
+      "paper.tex"
+    ],
+    "return_code": 0,
+    "seconds": 0.8640243769987137,
+    "pdf_sha256": "2e56f3b26fa99e15d1f9f5e3114204f22c40d6ca20c69cff4078787bbcb169c2",
+    "tex_sha256": "53e2d0f87d515a2aac85a187b3ef23747a7f076ae203971736e20e741d6337db"
+  },
+  "pdf_pages": 7,
+  "visual_inspection": {
+    "initial_revised_pdf_pages": [
+      1,
+      2,
+      5,
+      6,
+      7
+    ],
+    "final_pdf_pages": [
+      4,
+      5,
+      7
+    ],
+    "rendering": "PyMuPDF initial render and Poppler final render",
+    "result": "pass; context, embedding equality, certificate tables, proof-scope disclosure and references legible; no clipping observed"
+  },
+  "finite_check": {
+    "command": [
+      "python3",
+      "-I",
+      "-S",
+      "-B",
+      "verify_submission.py"
+    ],
+    "return_code": 0,
+    "seconds": 0.06520695800281828,
+    "log_sha256": "a385fe6e78a8be4650c0fb62394797750c9d008a2de4fc5548dffe39f1ae07b2"
+  },
+  "finite_check_scope": "Revised manuscript, unchanged proof inputs/programs and existing exact certificates; the evidence receipt and log were then added to the final manifest. A separate final completed-manifest check is recorded in the publication delta.",
+  "limitations": [
+    "No new local Lean replay for unchanged proof inputs",
+    "OpenAI inherited section-15 locator not reverified from PDF body",
+    "Dedekind zeta and class-number equality retain written-only scope"
+  ]
+}

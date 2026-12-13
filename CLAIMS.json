@@ -1,5 +1,5 @@
 {
-  "manuscript_version": "1.3",
+  "manuscript_version": "1.4",
   "claims": [
     {
       "id": "main-counterexample",
@@ -124,12 +124,12 @@
   ],
   "baseline_manuscript_version": "1.1",
   "baseline_manuscript_sha256": "78653aa6fd923d07c7f30437fe050b2d8bf2456e2df19e08c0c8ffbf2a596105",
-  "manuscript_sha256": "ad9e0f3fd81d59c3574c5b4f71b1f12987d9fee1a6a16ebb70ff803422515e32",
-  "revision_note": "Version 1.3 adds six Lean modules and forty named theorems for the exact matrix, full-unit bridge and actual regulator equality. The original eighteen Lean modules and toolchain/dependency revisions are unchanged.",
+  "manuscript_sha256": "53e2d0f87d515a2aac85a187b3ef23747a7f076ae203971736e20e741d6337db",
+  "revision_note": "Version 1.4 is a prose revision of public version 1.3. It expands the arbitrary-relative-unit embedding calculation and citation context, and records the subsequently completed venue replay. All 31 proof/build inputs and all 24 Lean modules remain byte-for-byte unchanged. Mathematical claims and formal coverage are unchanged.",
   "construction_baseline_repository": "WillyNilsson/paper-review",
   "construction_baseline_commit": "aec8694f601890141c55b430f49daa37ede489eb",
   "source_repository": "https://github.com/WillyNilsson/isometric-unit-lattices-lean",
-  "public_baseline_commit": "07e12d518418b195e3f5f6452f817813b0a46b71",
+  "public_baseline_commit": "f1600f35d675316f24d9c144ffa4a9fc833d37e2",
   "current_local_replay": {
     "status": "pass",
     "target": "ExplicitTarget",
@@ -137,6 +137,18 @@
     "audited_theorems": 216,
     "receipt": "audit/v1.3/formal-replay.json",
     "log": "audit/v1.3/formal-replay.log",
-    "venue_status": "separate; not asserted"
+    "venue_status": "Separate observed venue result recorded below; this local receipt is unchanged.",
+    "artifact_version": "1.3; proof inputs preserved in manuscript 1.4"
+  },
+  "observed_venue_replay": {
+    "paper_id": "certxiv:2612.00070",
+    "venue_version": 1,
+    "source_commit": "f1600f35d675316f24d9c144ffa4a9fc833d37e2",
+    "earned_tcb": "TCB-0",
+    "declared_tcb": "TCB-0",
+    "lean_job": "job-b9173f8a9251",
+    "finite_job": "job-1f91b7f6ad10",
+    "receipt": "audit/v1.4/venue-v1-record.json",
+    "scope": "The venue built and checked all 24 local modules with ordinary leanchecker. Its log does not report --fresh. This grade binds the recorded v1 source commit, not a future prose-revision commit."
   }
 }

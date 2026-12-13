@@ -1,0 +1,48 @@
+{
+  "id": "certxiv:2612.00070",
+  "version": 1,
+  "canonical_url": "https://certxiv.org/abs/certxiv:2612.00070/two-nonisomorphic-totally-real-fields-with-isometric-log-unit-lattices",
+  "version_url": "/abs/certxiv:2612.00070v1",
+  "source_repo_url": "https://github.com/WillyNilsson/isometric-unit-lattices-lean",
+  "tcb_grade": "TCB-0",
+  "tcb_notes": "Sandboxed replay verified (Lean 4 (v4.34.1), commit f1600f35d6, job job-b9173f8a9251).",
+  "declared_tcb": "TCB-0",
+  "provenance": "Public certXiv paper API record; copied on 2026-12-13. No private feedback is included.",
+  "verification_jobs": [
+    {
+      "job_id": "job-1f91b7f6ad10",
+      "paper_id": "certxiv:2612.00070",
+      "repo_url": "https://github.com/WillyNilsson/isometric-unit-lattices-lean",
+      "target_tcb": "TCB-0",
+      "runner_kind": "container-sandbox",
+      "status": "verified",
+      "commit_sha": "f1600f35d675316f24d9c144ffa4a9fc833d37e2",
+      "earned_tcb": "TCB-2",
+      "proof_system": "Docker Sandboxed Python",
+      "merkle_root": "ee50b7295014ad57c8598095d0d500e8e5b925f4f3641e68c63bb0743761315e",
+      "report_url": "/objects/verifications/job-1f91b7f6ad10/U5IBRZ3QFJIAD6VEA3CIWCIX7N/report.json",
+      "log_text": "Commit: f1600f35d675316f24d9c144ffa4a9fc833d37e2\nFiles hashed: 64 · SHA-256 Merkle Root: ee50b7295014ad57c8598095d0d500e8e5b925f4f3641e68c63bb0743761315e\n[lean] certxiv.json lists 1 Lean folder to build.\nLean is not built on this server. The sources were searched as text for sorry and for axioms of the author's own; the build and the kernel check run on a single-use GitHub Actions machine, as a replay of their own.\n[scripts] certxiv.json lists 1 check to run.\n[docker(--network=none,cap-drop=ALL,ro)] verify_submission.py -> exit 0\n  | ent pairs and TeX norm signs\n  | PASS 22 full rows in three representations and both pivot sequences [[10, 9, 8, 7, 6, 0, 4, 5, 3, 2, 1], [10, 8, 9, 5, 7, 6, 3, 4, 1, 0, 2]]\n  | PASS both binary inverses used by Lean\n  | PASS three single-entry transcription errors detected\n  | {\"binary_matrix_integer_determinants\": {\"-1\": -23, \"1\": 5}, \"character_basis_vectors_checked\": 12, \"cubic_root_intervals\": [[-2, -1], [-1, 0], [1, 2]], \"orthogonal_map\": \"exact rational 12 by 12\", \"relative_norm_identities\": 9, \"residue_rows\": 22, \"status\": \"PASS\"}\n  | PASS complete finite replay; Lean build and kernel replay are separate.",
+      "created_at": "2026-12-13T20:49:27+00:00",
+      "started_at": "2026-12-13T20:49:27+00:00",
+      "finished_at": "2026-12-13T20:49:28+00:00"
+    },
+    {
+      "job_id": "job-b9173f8a9251",
+      "paper_id": "certxiv:2612.00070",
+      "repo_url": "https://github.com/WillyNilsson/isometric-unit-lattices-lean",
+      "target_tcb": "TCB-0",
+      "runner_kind": "github-actions",
+      "status": "verified",
+      "commit_sha": "f1600f35d675316f24d9c144ffa4a9fc833d37e2",
+      "earned_tcb": "TCB-0",
+      "proof_system": "Lean 4 (v4.34.1)",
+      "merkle_root": "ee50b7295014ad57c8598095d0d500e8e5b925f4f3641e68c63bb0743761315e",
+      "report_url": "/objects/verifications/job-b9173f8a9251/LHFKJUMJCQW6PS4QDI5YHOGI22/report.json",
+      "log_text": "Commit: f1600f35d675316f24d9c144ffa4a9fc833d37e2\nFiles hashed: 64 · SHA-256 Merkle Root: ee50b7295014ad57c8598095d0d500e8e5b925f4f3641e68c63bb0743761315e\n[lean] certxiv.json lists 1 Lean folder to build.\n[machine] before lake build: memory 7.7 GB total, 6.8 GB available, disk 16.2 GB free.\n[lake build] exit 0 (peak memory 3.3 GB)\n  | : K →+* ℂ) => Real.log ‖φ ((algebraMap (𝓞 K) K) ↑u)‖) =\n  |                       Set.range fun (v : (𝓞 L)ˣ) =>\n  |                         WithLp.toLp 2 fun (ψ : L →+* ℂ) => Real.log ‖ψ ((algebraMap (𝓞 L) L) ↑v)‖) ∧\n  |                     ∀ (x_4 : EuclideanSpace ℝ (K →+* ℂ)),\n  |                       (fun (z : ZMod 3 × Bool × Bool) => (T x_4).ofLp (τ z)) =\n  |                         Twin.Explicit.realMatrix *ᵥ fun (z : Twin.Explicit.Coordinates) => x_4.ofLp (σ z)\n  | info: ExplicitTarget.lean:48:0: 'degree_twelve_matrix_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]\n  | info: ExplicitTarget.lean:49:0: 'degree_twelve_explicit_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]\n  | Build completed successfully (3208 jobs).\n[leanchecker] exit 0 (peak memory 6.0 GB)\n  | $ lake env leanchecker ExplicitTarget IsometryTarget Twin.Align Twin.Arch Twin.Base Twin.Characters Twin.Data Twin.Explicit Twin.Fourth Twin.Good Twin.Local Twin.Log Twin.Main Twin.RationalMatrix Twin.RealMatrix Twin.Regulator Twin.RegulatorInvariant Twin.Res Twin.Sat Twin.Tables Twin.Tower Twin.Transfer Twin.Witness Twin\n[lean-build] 24 Lean files compiled; 50 theorems in them were checked by the kernel.\n[scripts] certxiv.json lists 1 check to run.\n[docker(--network=none,cap-drop=ALL,ro)] verify_submission.py -> exit 0\n  | ent pairs and TeX norm signs\n  | PASS 22 full rows in three representations and both pivot sequences [[10, 9, 8, 7, 6, 0, 4, 5, 3, 2, 1], [10, 8, 9, 5, 7, 6, 3, 4, 1, 0, 2]]\n  | PASS both binary inverses used by Lean\n  | PASS three single-entry transcription errors detected\n  | {\"binary_matrix_integer_determinants\": {\"-1\": -23, \"1\": 5}, \"character_basis_vectors_checked\": 12, \"cubic_root_intervals\": [[-2, -1], [-1, 0], [1, 2]], \"orthogonal_map\": \"exact rational 12 by 12\", \"relative_norm_identities\": 9, \"residue_rows\": 22, \"status\": \"PASS\"}\n  | PASS complete finite replay; Lean build and kernel replay are separate.",
+      "created_at": "2026-12-13T20:49:27+00:00",
+      "started_at": "2026-12-13T21:00:40+00:00",
+      "finished_at": "2026-12-13T21:00:40+00:00"
+    }
+  ],
+  "scope_note": "The venue grade binds the recorded v1 source commit. The v1.4 prose revision preserves all 31 proof/build inputs, but any new submission has its own replay status. The local v1.3 --fresh replay is a separate record."
+}

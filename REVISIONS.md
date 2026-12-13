@@ -1,5 +1,16 @@
 # Revision history
 
+## Version 1.4 — embedding calculation and verification provenance
+
+- Preserve all 31 proof/build inputs and all 24 Lean modules from public version 1.3 commit `f1600f35d675316f24d9c144ffa4a9fc833d37e2`.
+- State the restricted-embedding identity in Proposition 4 and check it on the cubic generator and relative radical. Explain its action on arbitrary coefficients in the base field and derive the `S` and `S²` profile shifts.
+- State the precise degree-twelve scope of the classical arithmetic-equivalence reference, distinguish the unit-index background from the directly proved subgroup saturation, and make the hypotheses of Cruz's separate Galois theorem explicit.
+- Record the completed public TCB-0 Lean replay at the version 1.3 commit, separately from the finite-only TCB-2 job and the local full fresh replay. Preserve all earlier receipts.
+- Retain the pinned OpenAI citation, reject the incorrect automatic 2015 DOI match, and disclose that the inherited section locator was not reverified from the PDF body in this bounded source check.
+- Rebuild and inspect the revised manuscript, update its complete source manifest, and re-run the portable finite checks. No mathematical statement, Lean source, verifier program, dependency pin or formal coverage claim changes.
+
+`audit/v1.4/revision-check.json` records the resulting manuscript hashes and actual checks. `REVIEW_RESPONSE.md` maps these edits to the public review. The date and version refer to the manuscript; any new certXiv submission has a separate venue version and replay.
+
 ## Version 1.2
 
 Prepared on 13 December 2026 from version 1.1 at private repository commit `aec8694f601890141c55b430f49daa37ede489eb`.

@@ -23,7 +23,7 @@
 \setlength{\parindent}{1.1em}
 \setlength{\parskip}{.23em}
 \author{Willy Nilsson\quad{\small(project direction)}\\[3pt]\small Technical work and manuscript by ChatGPT/Codex}
-\date{13 December 2026 \quad $\cdot$ \quad Version 1.3}
+\date{13 December 2026 \quad $\cdot$ \quad Version 1.4}
 
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\A}{\overline{\Q}}
@@ -96,16 +96,29 @@ direction. This preserves lengths. The problem is to preserve the
 extra cosets, including those of order two.
 
 \paragraph{Context and method.}
-Arithmetic equivalence in degree twelve is classical \cite{BdS}. Unit
-indices in biquadratic extensions are a standard tool in class number
-relations \cite{dS}. We use those ideas to compare the entire Euclidean
-lattices. The example concerns non-Galois fields and leaves the Galois
-conclusion of \cite[Theorem D]{Cruz} intact. It is consistent with Corollary C.
+Bosma and de Smit classify the nineteen Gassmann triples of degree at
+most fifteen; six have degree twelve \cite[Theorem~3]{BdS}. These triples
+describe the Galois configurations of nonisomorphic arithmetically
+equivalent fields. Their Theorem~1 also bounds the possible class-number
+quotients. The additional task here is to identify the full Euclidean
+\emph{integral} log-unit lattices of the displayed pair.
+
+De Smit derives unit-index formulas for Brauer--Kuroda class-number
+relations from homomorphisms of permutation modules \cite[\S\S1--2]{dS}.
+Our subgroup $H$ below uses base units and relative norm kernels modulo
+signs. We prove $4\U_K\subset H$ directly and certify $H=\U_K$ by
+residue characters; this proves the required integral saturation.
+
+Cruz's separate Theorem~D assumes the weak Schanuel conjecture and
+concerns real Galois extensions of $\Q$ of degree greater than three:
+their log-unit lattices are similar if and only if the fields are
+isomorphic \cite[Theorem~D]{Cruz}. Our non-Galois pair settles the general
+isometry conjecture above and is compatible with that theorem and
+with the equal-invariant conclusion of his conditional Corollary~C.
 The question arose while studying the regulator results in \cite{OAI};
 our proof below is independent of them. PARI/GP aided the search for units \cite{PARI}.
 All data for a direct proof are printed here.
 
-\newpage
 \section{The fields}
 
 The minimal polynomial of $\theta$ is
@@ -353,17 +366,39 @@ $T^tT=I_{12}$ and $T^3=I_{12}$. On the beta character space it acts
 by the nontrivial three-cycle $S$, so its order is exactly three.
 The constant character is fixed, in particular the all-ones vector.
 
-For lattice matching, the normalized signed sums with weights
-$1,\alpha,\beta,\alpha\beta$ give orthogonal character coordinates.
-A base unit contributes only to the constant character. A relative unit
-in $W_j$ contributes only to the character $\alpha,\beta,\alpha\beta$
-for $j=0,1,2$, respectively, with a profile depending on
-$\theta_{i+\epsilon j}$. The matching isomorphism
-$E_{+,j}\to E_{-,j}$ preserves this profile. For $j=0$ no shift is needed.
-For $j=1$, shifting the plus profile by $S$ changes $i+1$ to $i+2=i-1$;
-for $j=2$, shifting it by $S^2$ changes $i+2$ to $i+1=i-2$.
-Thus \eqref{rationalmap} realizes the matching on the four summands.
-Lemma~\ref{split} and the certificate show that these are the full lattices.
+Write $\tau_{\epsilon,i,\alpha,\beta}$ for the indicated embedding of
+$K_\epsilon$, and $s_{\epsilon,j}$ for its displayed $j$th radical.
+Let $\chi_0=\alpha$, $\chi_1=\beta$, and $\chi_2=\alpha\beta$.
+The isomorphism $\varphi_j:E_{+,j}\to E_{-,j}$ restricts to
+$\sigma^{-2j}$ on $F$ and sends $s_{+,j}$ to $s_{-,j}$. Its precise
+effect on embeddings is
+\begin{equation}\label{embeddingmatch}
+ \bigl(\tau_{-,i,\alpha,\beta}|_{E_{-,j}}\bigr)\circ\varphi_j
+ =\tau_{+,i-2j,\alpha,\beta}|_{E_{+,j}}
+ =\tau_{+,i+j,\alpha,\beta}|_{E_{+,j}}.
+\end{equation}
+Indeed, both sides send $\theta$ to $\theta_{i-2j}$ and $s_{+,j}$ to
+$\chi_j\sqrt{d_j a_{i-j}}$, with the positive real square root.
+Agreement on these generators proves the equality on the entire
+quadratic field. In particular, for any unit $u=a+b s_{+,j}$ with
+$a,b\in F$, the map also changes its coefficients to
+$\sigma^{-2j}a,\sigma^{-2j}b$. Thus
+\[
+ \log|\tau_{-,i,\alpha,\beta}(\varphi_j(u))|
+ =\log|\tau_{+,i+j,\alpha,\beta}(u)|.
+\]
+
+The normalized signed sums with weights $1,\alpha,\beta,\alpha\beta$
+give orthogonal character coordinates. A base unit contributes only
+to the constant character. A unit in $W_j$ contributes only to
+$\chi_j$: its two conjugate values over $F$ have product $\pm1$, so
+their absolute logarithms are opposite. Equation~\eqref{embeddingmatch}
+therefore shifts its whole character profile by $S^j$, including for
+arbitrary relative units, not only the nine certificate witnesses.
+The constant and alpha characters are fixed, the beta character uses
+$S$, and the alpha-beta character uses $S^2$. This gives
+\eqref{rationalmap} on the four summands. Lemma~\ref{split} and the
+certificate show that these are the full lattices.
 \end{proof}
 
 \section{A formal proof of the counterexample}
@@ -453,7 +488,20 @@ description and portable submission replay. Version 1.3 adds the Lean
 proof of the exact matrix formula, its order and full-lattice action,
 and the regulator comparison. The original eighteen Lean modules
 remain unchanged; six new modules extend their conclusions.
-No human proof verification or external review is claimed.
+Version 1.4 clarifies the embedding equality and historical context;
+all 24 Lean modules and all 31 proof/build inputs are unchanged from
+version 1.3. No human expert proof verification is claimed.
+
+\paragraph{Recorded verification.}
+The local version 1.3 full fresh kernel replay passed, including the
+216-declaration axiom audit. Separately, certXiv recorded TCB-0 for
+\href{https://certxiv.org/abs/certxiv:2612.00070v1}{certxiv:2612.00070v1}
+at repository commit \texttt{f1600f35d675}, in Lean replay job
+\texttt{job-b9173f8a9251}. That venue run built and checked all 24 local
+modules; its log does not claim the local \texttt{--fresh} mode.
+The accompanying receipt records the full commit and the separate
+finite-check job. This status belongs to that checked commit;
+version 1.4 is a prose revision with identical proof inputs.
 
 \begin{thebibliography}{9}
 \bibitem{BdS} W.~Bosma and B.~de Smit, \emph{On arithmetically equivalent
