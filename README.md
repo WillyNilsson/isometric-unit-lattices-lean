@@ -1,6 +1,6 @@
 # Two nonisomorphic totally real fields with isometric log-unit lattices
 
-Version 1.2 · Willy Nilsson directed the project. ChatGPT/Codex did the mathematical work, computation, formalization in Lean with Mathlib, and writing. The revision adds ChatGPT's independent certificate audit and exact rational matrix description. No human proof verification or external assessment is claimed.
+Version 1.3 · Willy Nilsson directed the project. ChatGPT/Codex did the mathematical work, computation, formalization in Lean with Mathlib, and writing. Version 1.2 added ChatGPT's independent certificate audit and exact rational matrix description. Version 1.3 formally proves the matrix formula, its order, its action on the full unit lattices, and equality of the actual regulators. The [public repository](https://github.com/WillyNilsson/isometric-unit-lattices-lean) preserves version 1.2 at commit `07e12d518418b195e3f5f6452f817813b0a46b71`. No human proof verification or external assessment is claimed.
 
 The conjecture is due to [José Cruz](https://arxiv.org/abs/2512.03432v2), page 3 after Corollary C. The counterexample concerns two non-Galois fields of degree 12. It is compatible with his Corollary C and his theorem for Galois fields. See [the manuscript](paper.pdf) for references, including Bosma and de Smit on arithmetic equivalence and de Smit on unit indices. The formal proof does not import a transcendence theorem.
 
@@ -8,7 +8,11 @@ The conjecture is due to [José Cruz](https://arxiv.org/abs/2512.03432v2), page 
 
 Read [IsometryTarget.lean](IsometryTarget.lean). The declaration `degree_twelve_counterexample` has no hypotheses. It produces two totally real number fields of degree 12, excludes every ring equivalence, and produces a real linear isometric equivalence carrying the entire log-unit lattice of one onto the other. The indexing sets include every complex embedding. All the embeddings in these fields are real. The logarithm of the norm of the image of a unit is the logarithm of its absolute value.
 
-The target states existence. The construction in its proof uses the two towers in the paper. It does not assert minimal degree, infinitely many examples, novelty, equality of zeta functions or equality of class numbers. The zeta, regulator and class number corollary has a separate written proof.
+The original target states existence, and its proof uses the two radical towers in the paper. [ExplicitTarget.lean](ExplicitTarget.lean) is the default target in version 1.3. Its closed declaration `degree_twelve_matrix_certificate` proves the exact rational matrix identities, including exact order three. Its closed declaration `degree_twelve_explicit_counterexample` adds the full embedding-coordinate formula and `NumberField.Units.regulator K = NumberField.Units.regulator L` for the actual constructed fields. Neither declaration has mathematical hypotheses. The order-three assertion concerns the matrix on the common coordinate space; the isometry between the differently indexed embedding spaces has that matrix in the specified coordinates.
+
+The model-level theorem `Twin.Explicit.model_regulators` derives regulator equality from the proved full-unit transport. The general theorem in `Twin/RegulatorInvariant.lean` preserves the augmented logarithmic determinant, then uses Mathlib's subgroup-index formula on fundamental families transported in both directions. No regulator-equality or arithmetic-equivalence assumption enters the closed theorem.
+
+No minimum-degree, infinite-family, or exhaustive novelty claim is made. Dedekind zeta function and class-number equality remain written results and are not conclusions of the Lean targets.
 
 ## Reproduce the result
 
@@ -22,7 +26,9 @@ bash replay.sh
 
 The Python checks need only the standard library. The portable entry point checks the submitted file hashes, then runs the original source audit, arithmetic verifier and three-representation transcription check, including their negative controls. It also runs an independently implemented arithmetic check, computes the two odd integer determinants, and verifies the manuscript's exact rational isometry formula, its order three and all twelve character-basis transfers. Those checks complement the separate formal replay. The root `certxiv.json` explicitly selects the entry point; no Python dependencies are required.
 
-The project pins Lean 4.34.1 and Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`. The proof sources total 1,877 lines across 18 modules and remain unchanged from version 1.1. The Lake project retains its initial package number 1.0.0. The paper is version 1.2. The harness checks the source hashes, direct imports, dependency revisions, default build and printed target. It asks for the axiom lists of 176 named theorems, rejects extra axioms and runs `lake env leanchecker --fresh -v IsometryTarget`. The allowed set consists of `propext`, `Classical.choice` and `Quot.sound`. The source filter is a supplemental check for this project's syntax. The kernel checks the declarations. Use `bash replay.sh --cached` only if the matching dependencies and their compiled objects are already installed. No compiled Lean objects are distributed here. `CLAIMS.json` distinguishes the main formal target, the written corollary and the additional matrix identities.
+The project pins Lean 4.34.1 and Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`. All eighteen original Lean modules remain byte-for-byte unchanged. Six additional modules bring the total to 24. The Lake project retains its initial package number 1.0.0. The paper is version 1.3. The harness checks the source hashes, direct imports, dependency revisions, default build and printed target. It asks for the axiom lists of 216 named theorems, rejects extra axioms and runs `lake env leanchecker --fresh -v ExplicitTarget`. The allowed set consists of `propext`, `Classical.choice` and `Quot.sound`. The source filter is a supplemental check for this project's syntax. The kernel checks the declarations. Use `bash replay.sh --cached` only if the matching dependencies and their compiled objects are already installed. No compiled Lean objects are distributed here. `CLAIMS.json` distinguishes the original counterexample, the formal matrix and regulator extension, and the written zeta/class-number results. A local replay receipt binds the exact proof inputs to a current run; certXiv's independent replay and classification are separate.
+
+The completed version 1.3 local receipt is in [audit/v1.3/AUDIT.md](audit/v1.3/AUDIT.md): the full fresh replay passed in 637.367 seconds with unchanged proof inputs. The actual logs, per-file hashes, bounded AI source review and manuscript checks are included there. This is separate from any venue replay.
 
 To rebuild the manuscript, run `pdflatex -interaction=nonstopmode -halt-on-error paper.tex` twice with a standard TeX installation. TeX metadata can vary. The source and distributed PDF are both included in `SUBMISSION_SHA256SUMS`.
 
@@ -32,4 +38,7 @@ To rebuild the manuscript, run `pdflatex -interaction=nonstopmode -halt-on-error
 - `Twin/Data`, `Tables`, `Good`, `Witness`, `Characters` and `Sat` treat the units, residue characters, binary inverses and removal of the factor four.
 - `Twin/Arch`, `Align`, `Log`, `Transfer`, `Fourth` and `Main` construct the Euclidean coordinate maps, transfer the products and assemble the theorem.
 
-The question and cited results belong to the authors credited in the paper. PARI/GP 2.17.2 helped find data. Its class-group algorithms and output are unnecessary for verification. No license is granted by this private copy.
+- `Twin/RationalMatrix`, `RealMatrix` and `Explicit` prove the finite matrix identities and identify the matrix with the full-unit-lattice matching.
+- `Twin/RegulatorInvariant` and `Regulator` prove general regulator invariance and specialize it to the actual radical models.
+
+The question and cited results belong to the authors credited in the paper. PARI/GP 2.17.2 helped find data. Its class-group algorithms and output are unnecessary for verification. No license is granted by this copy.

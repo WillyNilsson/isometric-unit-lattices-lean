@@ -1,5 +1,5 @@
 name = "isometric_units"
-defaultTargets = ["IsometryTarget"]
+defaultTargets = ["ExplicitTarget"]
 version = "1.0.0"
 
 [[require]]
@@ -12,3 +12,6 @@ name = "Twin"
 
 [[lean_lib]]
 name = "IsometryTarget"
+
+[[lean_lib]]
+name = "ExplicitTarget"

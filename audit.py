@@ -28,9 +28,9 @@ def check_sources():
     local={p[:-5].replace('/','.') for p in PINS if p.endswith('.lean')}
     found={str(p.with_suffix('')).replace('/','.') for p in Path("Twin").rglob("*.lean")}
     found|={p.stem for p in Path(".").glob("*.lean")}
-    require(found==local and len(local)==18,"unexpected Lean module")
+    require(found==local and len(local)==24,"unexpected Lean module")
     seen=set()
-    todo=['IsometryTarget']
+    todo=['ExplicitTarget']
     libs=set()
     while todo:
         n=todo.pop()
@@ -41,11 +41,11 @@ def check_sources():
             continue
         require(n in local,n)
         p=Path(n.replace('.','/')+'.lean')
-        todo+=re.findall(r'^import +([^\s/]+)',p.read_text(),re.M)
+        todo+=re.findall(r'^(?:public +)?import +([^\s/]+)',p.read_text(),re.M)
     require(local<=seen,'unreached modules')
     require(libs==set(Path('mathlib.list').read_text().splitlines()),'Mathlib direct imports')
     require(Path('lean-toolchain').read_text().strip()=='leanprover/lean4:v4.34.1','toolchain')
-    print('Local hashes, five negative controls, 18 local modules and',len(libs),'direct Mathlib imports passed.')
+    print('Local hashes, five negative controls, 24 local modules and',len(libs),'direct Mathlib imports passed.')
 
 def check_pins():
     for p in json.loads(Path('lake-manifest.json').read_text())['packages']:
@@ -65,7 +65,7 @@ def reports(raw):
         require(n not in out,'duplicate '+n)
         out[n]=set(a.strip() for a in (m[2] or '').split(',') if a.strip())
         require(out[n]<=allowed,n+' axioms '+repr(out[n]))
-    require(len(names)==176 and set(names)==set(out),('reports',len(names),len(out),set(names)^set(out)))
+    require(len(names)==216 and set(names)==set(out),('reports',len(names),len(out),set(names)^set(out)))
     return sorted(set().union(*out.values()))
 
 if __name__=="__main__":
@@ -73,7 +73,7 @@ if __name__=="__main__":
     if len(sys.argv)>1:
         check_pins()
         raw=Path(sys.argv[1]).read_text()
-        print('176 local theorems checked.',reports(raw))
+        print('216 local theorems checked.',reports(raw))
         try: reports(raw.replace('depends on axioms: [','depends on axioms: [extraAxiom,',1))
         except SystemExit: pass
         else: raise SystemExit('Negative control failed on axiom list')

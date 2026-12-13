@@ -1,7 +1,5 @@
 {
-  "manuscript_version": "1.2",
-  "source_repository": "WillyNilsson/paper-review",
-  "source_commit": "aec8694f601890141c55b430f49daa37ede489eb",
+  "manuscript_version": "1.3",
   "claims": [
     {
       "id": "main-counterexample",
@@ -50,37 +48,64 @@
     {
       "id": "ambient-isometry",
       "paper_location": "Proposition 4 and Section 4",
-      "evidence_type": "Lean construction and exact rational matrix check",
+      "evidence_type": "Lean construction and exact matrix identification",
       "declarations": [
         "Twin.Model.matching",
-        "Twin.Model.maps_onto"
+        "Twin.Model.maps_onto",
+        "Twin.Explicit.matching_coordinates",
+        "Twin.Explicit.matrix_maps_log_lattices"
       ],
       "sources": [
         "Twin/Main.lean",
-        "Twin/Align.lean",
-        "independent_check.py",
-        "orthogonal_map.json"
+        "Twin/Explicit.lean",
+        "ExplicitTarget.lean"
       ],
-      "note": "The closed Lean target provides the full ambient lattice isometry. The exact rational formula and order-three identities are additional written/exact-arithmetic assertions, distinguished in the next entry."
+      "note": "The displayed matrix is proved equal to the actual matching on every ambient vector, and transports the full images of all units."
     },
     {
       "id": "rational-matrix-order-three",
       "paper_location": "Proposition 4, equation (4)",
       "statement": "In the stated embedding coordinates, T=I_3 tensor A+S tensor B+S^2 tensor C has entries in one quarter of the integers, T transpose T=I, T^3=I, T is not I, fixes all ones, and realizes the established full-lattice matching.",
-      "evidence_type": "written proof and exact rational matrix computation; extra identities not asserted by the closed Lean target",
+      "evidence_type": "closed Lean matrix certificate and full-unit bridge; independent exact finite check",
       "sources": [
-        "paper.tex",
+        "Twin/RationalMatrix.lean",
+        "Twin/RealMatrix.lean",
+        "Twin/Explicit.lean",
+        "ExplicitTarget.lean",
         "independent_check.py",
-        "orthogonal_map.json",
-        "CERTIFICATE_SUPPLEMENT.md"
+        "orthogonal_map.json"
       ],
-      "note": "The checker independently expands the printed Kronecker-sum formula, compares it with the original alignment construction and checks all twelve character-basis transfers. No extra Lean verification scope is claimed."
+      "note": "The order-three assertion is about the common coordinate matrix; its identification with the actual field-to-field ambient isometry is proved separately.",
+      "declarations": [
+        "degree_twelve_matrix_certificate",
+        "degree_twelve_explicit_counterexample",
+        "Twin.Explicit.realMatrix_order",
+        "Twin.Explicit.action_matrix"
+      ]
     },
     {
-      "id": "zeta-regulator-class-number",
+      "id": "regulator-equality",
+      "paper_location": "Corollary 2 and Section 2",
+      "statement": "The two constructed fields have equal NumberField.Units.regulator values.",
+      "evidence_type": "closed Lean theorem and model specialization",
+      "declarations": [
+        "degree_twelve_explicit_counterexample",
+        "Twin.Explicit.model_regulators",
+        "Twin.RegulatorInvariant.regulator_eq"
+      ],
+      "sources": [
+        "Twin/RegulatorInvariant.lean",
+        "Twin/Regulator.lean",
+        "ExplicitTarget.lean"
+      ],
+      "hypotheses_of_closed_target": [],
+      "note": "Full-unit transport, augmented logarithmic determinants and the subgroup-index formula prove the actual regulator equality. It is not assumed as a premise."
+    },
+    {
+      "id": "zeta-and-class-number",
       "paper_location": "Corollary 2",
       "evidence_type": "written proof only",
-      "note": "Klein-group Artin factorization gives zeta equality; isometry gives regulator equality; arithmetic equivalence and the analytic class-number formula give class-number equality. Not part of the closed Lean target."
+      "note": "Klein-group Artin factorization gives zeta equality. Arithmetic equivalence gives equal discriminants; together with regulator equality and the analytic class-number formula this gives class-number equality. Artin/Brauer factorization and the arithmetic-equivalence bridge are not formalized in this artifact."
     },
     {
       "id": "conjecture-identification",
@@ -94,11 +119,24 @@
     "minimal degree",
     "infinitely many examples",
     "new human peer review",
-    "formal proof of the corollary",
+    "formal proof of Dedekind zeta function or class-number equality",
     "exhaustive novelty search"
   ],
   "baseline_manuscript_version": "1.1",
   "baseline_manuscript_sha256": "78653aa6fd923d07c7f30437fe050b2d8bf2456e2df19e08c0c8ffbf2a596105",
-  "manuscript_sha256": "63f6deb15ea9a900dbf49d0a61aa3c79384d970617bdd411e2e07442aa5cf2e7",
-  "revision_note": "Version 1.2 adds the explicit rational matrix and order-three proposition, integer determinant certificates, and aggregate replay. All eighteen Lean modules and original proof pins are unchanged."
+  "manuscript_sha256": "ad9e0f3fd81d59c3574c5b4f71b1f12987d9fee1a6a16ebb70ff803422515e32",
+  "revision_note": "Version 1.3 adds six Lean modules and forty named theorems for the exact matrix, full-unit bridge and actual regulator equality. The original eighteen Lean modules and toolchain/dependency revisions are unchanged.",
+  "construction_baseline_repository": "WillyNilsson/paper-review",
+  "construction_baseline_commit": "aec8694f601890141c55b430f49daa37ede489eb",
+  "source_repository": "https://github.com/WillyNilsson/isometric-unit-lattices-lean",
+  "public_baseline_commit": "07e12d518418b195e3f5f6452f817813b0a46b71",
+  "current_local_replay": {
+    "status": "pass",
+    "target": "ExplicitTarget",
+    "fresh_import_replay": true,
+    "audited_theorems": 216,
+    "receipt": "audit/v1.3/formal-replay.json",
+    "log": "audit/v1.3/formal-replay.log",
+    "venue_status": "separate; not asserted"
+  }
 }

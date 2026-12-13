@@ -1,0 +1,24 @@
+{
+  "command": [
+    "python3",
+    "-I",
+    "-S",
+    "-B",
+    "verify_submission.py"
+  ],
+  "return_code": 0,
+  "seconds": 0.06816890600020997,
+  "finished_utc": "2026-12-13T20:47:46.219536+00:00",
+  "source_inputs": {
+    "verify_submission.py": "a0ab5f67bcc32344a3fffc5b69edc06e8ba139f7c9d57cb8f224fc9c73846f6e",
+    "audit.py": "251d24e050a33c009a2eff670d902d70b543438658f15babd3f8051dda23c512",
+    "verify.py": "8561aa9b8dceebc87cc698bbf121c078924f753b870336081cf7ca1b950b033f",
+    "compare.py": "cf8234db57a51818e4e20dbb083bd17e01660b031d1509211490280348bfc2c4",
+    "independent_check.py": "ecdf7ae42a824578a1704d9374dbd70831581457f947d0d5c7479d8340ee6d9d",
+    "orthogonal_map.json": "4fa48d3fbfa9960ada3a9e5922184147b5ca00a719b47e30d857e69ad4a7cb57",
+    "paper.tex": "ad9e0f3fd81d59c3574c5b4f71b1f12987d9fee1a6a16ebb70ff803422515e32",
+    "Inputs.sha256": "eede1864e0ba4a2d43411d24380d0ca7d07490fd705de39c1ef1819b697b06b1"
+  },
+  "log_sha256": "a385fe6e78a8be4650c0fb62394797750c9d008a2de4fc5548dffe39f1ae07b2",
+  "scope": "Current finite arithmetic, negative controls and manuscript transcription checks. This is not the Lean theorem proof. Audit receipts were added to the final manifest afterwards; a separate final complete-package check follows."
+}

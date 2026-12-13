@@ -12,13 +12,15 @@ lake build
 f=$(mktemp)
 trap 'rm -f -- "$f"' EXIT
 (
-  echo "import IsometryTarget"
-  echo "set_option pp.funBinderTypes true in"
-  echo "set_option pp.piBinderTypes true in"
+  echo "import ExplicitTarget"
+  echo "set_option pp.funBinderTypes true"
+  echo "set_option pp.piBinderTypes true"
   echo "#check degree_twelve_counterexample"
+  echo "#check degree_twelve_matrix_certificate"
+  echo "#check degree_twelve_explicit_counterexample"
   while read -r theorem; do printf '#print axioms %s\n' "$theorem"; done < theorems.list
 ) | lake env lean --stdin | tee "$f"
 python3 -B audit.py "$f"
-lake env leanchecker --fresh -v IsometryTarget
+lake env leanchecker --fresh -v ExplicitTarget
 echo "Fresh kernel replay passed for the target with all its imports."
 sha256sum -c Inputs.sha256

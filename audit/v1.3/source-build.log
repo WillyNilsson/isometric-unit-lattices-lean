@@ -1,0 +1,110 @@
+⚠ [3202/3208] Replayed Twin.RegulatorInvariant
+warning: Twin/RegulatorInvariant.lean:36:0: automatically included section variable(s) unused in theorem `Twin.RegulatorInvariant.rank_eq`:
+  [IsTotallyReal K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTotallyReal K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Twin/RegulatorInvariant.lean:55:0: automatically included section variable(s) unused in theorem `Twin.RegulatorInvariant.tail_apply`:
+  [NumberField K]
+  [IsTotallyReal K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] [IsTotallyReal K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Twin/RegulatorInvariant.lean:81:0: automatically included section variable(s) unused in theorem `Twin.RegulatorInvariant.augmented_transport`:
+  [NumberField K]
+  [IsTotallyReal K]
+  [NumberField L]
+  [IsTotallyReal L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] [IsTotallyReal K] [NumberField L] [IsTotallyReal L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ℹ [3204/3208] Replayed IsometryTarget
+info: IsometryTarget.lean:30:0: degree_twelve_counterexample :
+  ∃ (K : Type) (L : Type) (x : Field K) (x_1 : Field L) (x_2 : NumberField K) (x_3 : NumberField L),
+    IsTotallyReal K ∧
+      IsTotallyReal L ∧
+        Module.finrank ℚ K = 12 ∧
+          Module.finrank ℚ L = 12 ∧
+            ¬Nonempty (K ≃+* L) ∧
+              ∃ (T : EuclideanSpace ℝ (K →+* ℂ) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (L →+* ℂ)),
+                (⇑T ''
+                    Set.range fun (u : (𝓞 K)ˣ) =>
+                      WithLp.toLp 2 fun (σ : K →+* ℂ) => Real.log ‖σ ((algebraMap (𝓞 K) K) ↑u)‖) =
+                  Set.range fun (v : (𝓞 L)ˣ) =>
+                    WithLp.toLp 2 fun (τ : L →+* ℂ) => Real.log ‖τ ((algebraMap (𝓞 L) L) ↑v)‖
+info: IsometryTarget.lean:31:0: 'degree_twelve_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3205/3208] Built Twin.Explicit (146s)
+warning: Twin/Explicit.lean:39:35: `if_false` has been deprecated: Use `ite_false` instead
+warning: Twin/Explicit.lean:39:45: `if_true` has been deprecated: Use `ite_true` instead
+warning: Twin/Explicit.lean:39:35: `if_false` has been deprecated: Use `ite_false` instead
+warning: Twin/Explicit.lean:39:45: `if_true` has been deprecated: Use `ite_true` instead
+warning: Twin/Explicit.lean:39:35: `if_false` has been deprecated: Use `ite_false` instead
+warning: Twin/Explicit.lean:39:45: `if_true` has been deprecated: Use `ite_true` instead
+warning: Twin/Explicit.lean:39:35: `if_false` has been deprecated: Use `ite_false` instead
+warning: Twin/Explicit.lean:39:45: `if_true` has been deprecated: Use `ite_true` instead
+warning: Twin/Explicit.lean:39:35: `if_false` has been deprecated: Use `ite_false` instead
+warning: Twin/Explicit.lean:39:45: `if_true` has been deprecated: Use `ite_true` instead
+warning: Twin/Explicit.lean:39:35: `if_false` has been deprecated: Use `ite_false` instead
+warning: Twin/Explicit.lean:39:45: `if_true` has been deprecated: Use `ite_true` instead
+warning: Twin/Explicit.lean:39:35: `if_false` has been deprecated: Use `ite_false` instead
+warning: Twin/Explicit.lean:39:45: `if_true` has been deprecated: Use `ite_true` instead
+warning: Twin/Explicit.lean:39:35: `if_false` has been deprecated: Use `ite_false` instead
+warning: Twin/Explicit.lean:39:45: `if_true` has been deprecated: Use `ite_true` instead
+warning: Twin/Explicit.lean:39:35: `if_false` has been deprecated: Use `ite_false` instead
+warning: Twin/Explicit.lean:39:45: `if_true` has been deprecated: Use `ite_true` instead
+warning: Twin/Explicit.lean:39:35: `if_false` has been deprecated: Use `ite_false` instead
+warning: Twin/Explicit.lean:39:45: `if_true` has been deprecated: Use `ite_true` instead
+warning: Twin/Explicit.lean:39:35: `if_false` has been deprecated: Use `ite_false` instead
+warning: Twin/Explicit.lean:39:45: `if_true` has been deprecated: Use `ite_true` instead
+warning: Twin/Explicit.lean:39:35: `if_false` has been deprecated: Use `ite_false` instead
+warning: Twin/Explicit.lean:39:45: `if_true` has been deprecated: Use `ite_true` instead
+warning: Twin/Explicit.lean:36:6: This simp argument is unused:
+  show (-2 : I) = 1 by decide
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [show (2 : I) = -1 by decide, show (1 : I) ≠ -1 by decide, show (-1 : I) ≠ 0 by decide,
+    show (0 : I) ≠ -1 by decide, if_false, if_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3206/3208] Built Twin.Regulator (141s)
+warning: Twin/Regulator.lean:60:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Twin/Regulator.lean:61:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+ℹ [3207/3208] Built ExplicitTarget (112s)
+info: ExplicitTarget.lean:47:0: degree_twelve_explicit_counterexample :
+  ∃ (K : Type) (L : Type) (x : Field K) (x_1 : Field L) (x_2 : NumberField K) (x_3 : NumberField L),
+    IsTotallyReal K ∧
+      IsTotallyReal L ∧
+        Module.finrank ℚ K = 12 ∧
+          Module.finrank ℚ L = 12 ∧
+            ¬Nonempty (K ≃+* L) ∧
+              Units.regulator K = Units.regulator L ∧
+                ∃ (σ : ZMod 3 × Bool × Bool ≃ (K →+* ℂ)) (τ : ZMod 3 × Bool × Bool ≃ (L →+* ℂ)) (T :
+                  EuclideanSpace ℝ (K →+* ℂ) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (L →+* ℂ)),
+                  ((⇑T ''
+                        Set.range fun (u : (𝓞 K)ˣ) =>
+                          WithLp.toLp 2 fun (φ : K →+* ℂ) => Real.log ‖φ ((algebraMap (𝓞 K) K) ↑u)‖) =
+                      Set.range fun (v : (𝓞 L)ˣ) =>
+                        WithLp.toLp 2 fun (ψ : L →+* ℂ) => Real.log ‖ψ ((algebraMap (𝓞 L) L) ↑v)‖) ∧
+                    ∀ (x_4 : EuclideanSpace ℝ (K →+* ℂ)),
+                      (fun (z : ZMod 3 × Bool × Bool) => (T x_4).ofLp (τ z)) =
+                        Twin.Explicit.realMatrix *ᵥ fun (z : Twin.Explicit.Coordinates) => x_4.ofLp (σ z)
+info: ExplicitTarget.lean:48:0: 'degree_twelve_matrix_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExplicitTarget.lean:49:0: 'degree_twelve_explicit_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3208 jobs).

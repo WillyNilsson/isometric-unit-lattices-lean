@@ -1,40 +1,35 @@
-# Degree-twelve isometric log-unit fields: submission preparation
+# Degree-twelve isometric log-unit fields: version 1.3
 
-Prepared on 13 December 2026. The revised manuscript is version 1.2 and adds exact determinant certificates and an explicit rational isometry of order three. The eighteen Lean source files remain the unchanged version 1.1 inputs. No external submission has been made by this audit.
+Prepared on 13 December 2026 for the [public repository](https://github.com/WillyNilsson/isometric-unit-lattices-lean). The immutable version 1.2 baseline is commit `07e12d518418b195e3f5f6452f817813b0a46b71`. This revision preserves its eighteen Lean modules and adds six modules proving the exact matrix formula, the full-unit bridge and equality of the actual regulators.
 
-## Files and replay
+## Submission files and replay
 
-Use `paper.pdf`, its matching `paper.tex`, `references.bib`, and a public repository containing this directory. The version 1.1 baseline was compared with `WillyNilsson/paper-review` at commit `aec8694f601890141c55b430f49daa37ede489eb`: its manuscript and all 27 locally corresponding project files matched their Git blob hashes. The present revision changes the manuscript and supporting documentation while retaining the complete original Lean proof and its pins. This package is still a private preparation copy; the original copyright and publication decisions remain with its owner.
-
-The root `certxiv.json` requests `verify_submission.py` explicitly. The same configuration explicitly selects the root Lean project with `"lean": ["."]`; its default target is `IsometryTarget`. No Python packages are required. The finite replay is read only and works under isolated Python:
+Use the matching `paper.pdf`, `paper.tex`, `references.bib`, root Lake project, `certxiv.json` and source manifests. The root Lean project builds `ExplicitTarget`. The root `certxiv.json` selects `verify_submission.py` explicitly and selects the root Lean project with `"lean": ["."]`. No Python packages are needed.
 
 ```sh
 python3 -I -S -B verify_submission.py
-```
-
-That command checks submission hashes, the original source audit, the arithmetic verifier, the manuscript/Python/Lean transcription comparison, and the added independent arithmetic and geometric checks. It does not claim that Python proves the number-field theorem.
-
-The separate formal replay is:
-
-```sh
 bash replay.sh
 ```
 
-It uses Lean 4.34.1, the pinned Mathlib dependency, the default build, the 176-declaration axiom audit, and `leanchecker --fresh -v IsometryTarget`. Fresh replay status is recorded outside this source package in the audit report, so historic logs cannot silently be treated as a new run.
+The first command checks source digests and all original and independent finite certificates, including negative controls. The second uses Lean 4.34.1, the pinned Mathlib revision, the default build, the 216-declaration axiom audit and `leanchecker --fresh -v ExplicitTarget`. `--cached` is only for matching installed dependencies and compiled objects. Current replay receipts are separate from the historical version 1.2 evidence and bind all proof/build inputs by SHA-256.
 
-## Exact verification scope
+## Completed local evidence
 
-The declaration `degree_twelve_counterexample` states the complete existential counterexample. It has no mathematical hypotheses. It produces two totally real degree-twelve number fields with no ring equivalence, and a real linear isometric equivalence mapping the entire image of all algebraic-integer units of one field onto that of the other. The metric is ordinary Euclidean length on all complex embeddings; total reality identifies those coordinates with the manuscript's real embeddings.
+`audit/v1.3/formal-replay.json` and its log record the successful 637.367-second full fresh replay, all 216 theorem axiom reports and unchanged proof/build hashes. `audit/v1.3/AUDIT.md` explains the scope and limitations. The portable finite verifier also passed on the completed source package. These current receipts are not the historical v1.2 run and do not claim a certXiv result.
 
-The theorem does not formally assert the written zeta/regulator/class-number corollary, the additional rational-matrix and exact-order identities in Proposition 4, a minimal possible degree, an infinite family, or novelty. The displayed radicals are used in the proof's construction, while the public target states existence. `CLAIMS.json` lists these distinctions explicitly.
+## Exact formal scope
 
-## What this audit adds
+`degree_twelve_counterexample` is unchanged. The new `degree_twelve_matrix_certificate` proves the exact rational matrix identities. The new `degree_twelve_explicit_counterexample` is a closed existential theorem producing two totally real degree-twelve fields with no ring equivalence, all their embeddings in the stated coordinate order, a real linear ambient isometry of their full log-unit lattices, its exact real matrix, and equality of their `NumberField.Units.regulator` values.
 
-`independent_check.py` reads the manuscript data directly. Generic polynomial division rechecks the nine unit norm identities. Direct finite square sets reproduce the 22 character rows. A separate integer determinant algorithm gives determinants **5** and **−23** for the two printed binary matrices, so both reduce to invertible matrices over the two-element field. The geometric part constructs an exact rational 12-by-12 orthogonal map, independently expands and compares the manuscript formula, checks exact order three, checks its action on twelve basis vectors spanning all four character spaces, and checks the fourfold decomposition. `orthogonal_map.json` records that explicit map using an integer numerator and denominator four.
+The displayed radical construction occurs in the proof. The model-level theorem `Twin.Explicit.model_regulators` proves regulator equality for every realization of those radical models. The general regulator theorem requires full-unit logarithmic transport and derives equality from determinants and subgroup indices; those transport hypotheses are proved for the actual models before the closed target is assembled.
 
-The existing verifier's 2,047 nonempty column products per field and the transcription check's three deliberate errors remain in the replay. The additional checks provide independently implemented evidence; they do not upgrade the formal scope by themselves.
+Dedekind zeta function and class-number equality have written proofs and are not formal conclusions of this artifact. No minimum-degree, infinite-family, exhaustive novelty or human-review claim is made. `CLAIMS.json` records every distinction.
 
-## Suggested submission fields
+## Citation identity
+
+The OpenAI item is identified by its exact title and the pinned GitHub source for the December 2026 release, as printed in the bibliography and `references.bib`. The preview's automated title-search match to a different 2015 publication was rejected; no DOI from that match is attached to this work. PARI/GP is cited at the sentence describing its role as a search aid. Its output is unnecessary for the finite or Lean verification.
+
+## Suggested publication fields
 
 **Title:** Two nonisomorphic totally real fields with isometric log-unit lattices
 
@@ -44,10 +39,10 @@ The existing verifier's 2,047 nonempty column products per field and the transcr
 
 **Primary subject:** Mathematics, number theory
 
-**Abstract:** Use the abstract in `paper.tex`. It describes the complete counterexample and attributes the conjecture to Cruz. The wording about Lean should be accompanied by the actual successful replay of the pinned project.
+**Abstract:** Use the version 1.3 abstract in `paper.tex`.
 
-**Plain-language summary:** These two number systems have different multiplication structures, yet the lengths and angles formed by the logarithms of all their units agree exactly. The example answers a specific conjecture about whether this geometry determines a totally real number field.
+**Plain-language summary:** These two number systems have different multiplication structures, yet the lengths and angles formed by logarithms of all their units agree exactly. Their regulators also agree. The example answers Cruz's conjecture about whether this geometry determines a totally real number field.
 
-**Tools and contribution:** Willy Nilsson directed the project. ChatGPT/Codex did the mathematical research, computation, Lean formalization and writing. ChatGPT performed the additional audit and independently implemented exact checks. Lean and Mathlib check the formal statement. No human expert proof verification or external review is claimed.
+**Tools and contribution:** Willy Nilsson directed the project. ChatGPT/Codex did the mathematical research, computation, Lean formalization and writing, including the independent certificate audit and this formal extension. Lean and Mathlib check the formal statements. No human expert proof verification or external review is claimed.
 
-**Tier to request after a successful formal replay:** TCB-0 for `degree_twelve_counterexample`. The Python checks and written corollary should retain their separate scope descriptions. The exact public repository commit, contact details, licence and any certXiv author confirmations belong to the final publication step and are not fabricated here.
+The local replay receipt and certXiv's independent replay are distinct. Venue status or a verification tier should be stated only after observing the venue's own result. The public repository URL above is the submission source; the publishing step should bind the submission to the actual new commit.

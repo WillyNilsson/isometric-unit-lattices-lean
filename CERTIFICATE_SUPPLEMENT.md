@@ -1,6 +1,6 @@
 # An explicit rational isometry and two short rank certificates
 
-This supplement records the additional exact calculations incorporated in manuscript version 1.2. The main counterexample theorem and all eighteen Lean modules remain unchanged from version 1.1; the extra matrix identities do not enlarge the closed Lean target's verification claim.
+The exact calculations introduced in manuscript version 1.2 are now accompanied by Lean proofs in version 1.3. All eighteen original Lean modules remain unchanged. Six new modules prove the matrix identities, identify the matrix with the actual full-unit-lattice matching, and prove equality of the actual number-field regulators.
 
 ## The finite rank certificates
 
@@ -43,4 +43,13 @@ The matrices `A,B,C` are mutually orthogonal projections whose sum is the identi
 
 The constant and alpha components stay at the same cubic place. The beta and alpha-beta components move in opposite directions. A relative unit of type `j` has a profile depending on `theta_(i+epsilon*j)` in its own character component; these shifts therefore match the plus and minus profiles. The manuscript's saturation argument extends that matching from the displayed units and fourth powers to every unit.
 
-`orthogonal_map.json` stores the complete integer numerator of `T`, its denominator four, and the coordinate order. The additional checker verifies exact orthogonality, exact order three, preservation of the all-ones vector, and the transfer of all twelve basis vectors of the four character spaces. These exact finite matrix checks supplement the existing general Lean construction.
+`orthogonal_map.json` stores the complete integer numerator of `T`, its denominator four, and the coordinate order. The additional checker verifies exact orthogonality, exact order three, preservation of the all-ones vector, and the transfer of all twelve basis vectors of the four character spaces. These exact finite matrix checks complement the new Lean matrix certificate and its proved link to the original general construction.
+
+
+## Formal bridge and regulator equality in version 1.3
+
+`Twin.Explicit.action_matrix` identifies the real cast of the exact rational matrix with the original Fourier/alignment coordinate map. `Twin.Explicit.matrix_maps_all_units` uses the proved saturation theorem to transport every algebraic-integer unit. `Twin.Explicit.matching_coordinates` identifies the same matrix with the actual ambient linear isometry. The closed target `degree_twelve_explicit_counterexample` combines these facts for the constructed fields and includes equality of `NumberField.Units.regulator`.
+
+The regulator argument is formalized in `Twin.RegulatorInvariant.regulator_eq`. For a totally real field of degree n+1, the absolute augmented determinant of n unit log rows and a row of ones is (n+1) times the family regulator. A full logarithmic transport matrix that fixes ones and has determinant of absolute value one preserves this determinant. A positive family regulator is a positive integer multiple of the field regulator by Mathlib's subgroup-index formula. Transport fundamental families in both directions to obtain both inequalities. `Twin.Explicit.model_regulators` supplies the transport hypotheses from the full-unit theorem for the actual radical models.
+
+Dedekind zeta function and class-number equality remain written statements with their separate scope recorded in `CLAIMS.json`.

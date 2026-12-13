@@ -1,0 +1,60 @@
+{
+  "status": "pass",
+  "command": [
+    "lake",
+    "build",
+    "ExplicitTarget"
+  ],
+  "return_code": 0,
+  "build_mode": "matching cached dependencies; unchanged original objects retained; new source modules compiled in this session",
+  "local_modules": 24,
+  "named_theorem_audit_planned": 216,
+  "closed_target_axioms": {
+    "degree_twelve_matrix_certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "degree_twelve_explicit_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "inputs_manifest_sha256": "eede1864e0ba4a2d43411d24380d0ca7d07490fd705de39c1ef1819b697b06b1",
+  "inputs": {
+    "ExplicitTarget.lean": "5ecff914862ed3a5c4d2c541664783970cc20f010b7667959bbddc2f388e80c9",
+    "IsometryTarget.lean": "45f2a24e66e561630f89c119e3eb3f2eb2d88f003d0dd50f343ad2e074a2a7b6",
+    "Twin.lean": "ba07d30235fd4fa6f45ff393cd30cb1edbebe854645557437e2d179158f6bacf",
+    "Twin/Align.lean": "a8ace10bb66fd37a25db1ab4a4b134dce3c1933b5603afd829cb80c23dcd84c9",
+    "Twin/Arch.lean": "1be8458871b32a1fbe72bcbb460f854f58f7d6cf23917858eff997c14b13cd46",
+    "Twin/Base.lean": "cea0884688b2ebfbb89e0f4405521838933c381471b79a816624584d47c9adc3",
+    "Twin/Characters.lean": "fce5c2acdf8bfb71d81cd80c2ad4ae02b6cf122272b78603a3758958725c9968",
+    "Twin/Data.lean": "49bfe8715243df350c36542d9bffd7188bc909a2dd4d102028701af8a76d19d4",
+    "Twin/Explicit.lean": "a495646e20faf43bf120ebf2189e3f1d3101c4cdfdc3ab556e21f0ee670ff32a",
+    "Twin/Fourth.lean": "af42a52db555617e1bbc49d284805ea95519d63e88a47dc8d9ed867e37a8a848",
+    "Twin/Good.lean": "ab5791bdb1687d16eb16eda0a0c88735ca8c9645f514dbe09e87cf9c8078a3dc",
+    "Twin/Local.lean": "0b257cd3720ce79bf71e5cf914e759c336591629f581d6dcd55772d7ab18d08e",
+    "Twin/Log.lean": "45a091627d714039ec71089f498a87408cc4027ca4f08f619e4aa324c4998945",
+    "Twin/Main.lean": "e05069937c7c82919214ed50724d450276ce14c6500616a95e2c3fe838639061",
+    "Twin/RationalMatrix.lean": "3dca512c1dc9213af808dcd9f93aae535e5aca6260a44a8ee4c5408895c50d1d",
+    "Twin/RealMatrix.lean": "613f9e10a19fbe774fd41d79590a5895c28b00fc99df76f58309a8a2c3167afd",
+    "Twin/Regulator.lean": "9e1ae40ccd708ebb489747a911d1aeb5ab551cfd567e66d29fa80898ca6e2507",
+    "Twin/RegulatorInvariant.lean": "7cff7615b6ab85d23d58bfdc7f9b369ef7f5da3360814800c3fab71647fd968d",
+    "Twin/Res.lean": "d6ea19c73d0da8e934a7b4a6eecedda89aadebf8f82c1e31b0702a9385242c85",
+    "Twin/Sat.lean": "a84e5f7a88c94b8e16a9212542a7488a51fe5abad48e690edf3abee58410002b",
+    "Twin/Tables.lean": "f02ea15d883c99c1011a1c67a0f61bb244a5afca58d64a66f898358c17dbdd59",
+    "Twin/Tower.lean": "4042ae5cb7b87a58a97c9431ebe441265201fc0d3646a98ba6339cbb9d8d6f68",
+    "Twin/Transfer.lean": "4fd7a45e37f0489c8a302b7bd2a63619f19857a4c3de849e8356f8de27a5952d",
+    "Twin/Witness.lean": "283b9b41bcb401a370927426052c28c002b5c9c27a03de5609acc81bb968290a",
+    "lean-toolchain": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b",
+    "lake-manifest.json": "62baa0b66ae4d390edee964d3325cdda129d8dbf8e22252fe0bd4d51afaebf94",
+    "lakefile.toml": "f4bb39073d534fe8c3ec534904afa8e2d3417ab735c296b746eb802662c40bb9",
+    "mathlib.list": "4fe05af96c815f7b50f1fe4fa0c8f10f680e568df59cfcb768c975fa624b58b1",
+    "theorems.list": "03c1fcdead280143970d0fc4eb8ee566560a5c1fed0d5133d5a85061ecc7e111",
+    "audit.py": "251d24e050a33c009a2eff670d902d70b543438658f15babd3f8051dda23c512",
+    "replay.sh": "340759d1eacd1211291184fa078f6ac6637ad3b02ecf12611a5019782211ccd0"
+  },
+  "log_sha256": "3d30bee9c7abdddb6518c0c02080683b9ca28b88fffdfedda72a6f290079a107",
+  "separate_fresh_replay_required": true
+}
