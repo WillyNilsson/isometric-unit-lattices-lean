@@ -1,0 +1,265 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)
+Local hashes, five negative controls, 18 local modules and 28 direct Mathlib imports passed.
+✔ [3180/3198] Built Twin.Base (11s)
+✔ [3181/3198] Built Twin.Res (5.1s)
+✔ [3182/3198] Built Twin.Sat (15s)
+✔ [3183/3198] Built Twin.Tower (3.1s)
+✔ [3184/3198] Built Twin.Data (4.9s)
+✔ [3185/3198] Built Twin.Local (2.5s)
+✔ [3186/3198] Built Twin.Good (3.5s)
+✔ [3187/3198] Built Twin.Witness (2.4s)
+✔ [3188/3198] Built Twin.Arch (2.3s)
+✔ [3189/3198] Built Twin.Tables (5.6s)
+✔ [3190/3198] Built Twin.Transfer (2.6s)
+✔ [3191/3198] Built Twin.Align (2.8s)
+✔ [3192/3198] Built Twin.Characters (2.7s)
+✔ [3193/3198] Built Twin.Log (2.3s)
+✔ [3194/3198] Built Twin.Fourth (1.9s)
+✔ [3195/3198] Built Twin.Main (2.4s)
+✔ [3196/3198] Built Twin (1.7s)
+ℹ [3197/3198] Built IsometryTarget (2.3s)
+info: IsometryTarget.lean:30:0: degree_twelve_counterexample :
+  ∃ (K : Type) (L : Type) (x : Field K) (x_1 : Field L) (x_2 : NumberField K) (x_3 : NumberField L),
+    IsTotallyReal K ∧
+      IsTotallyReal L ∧
+        Module.finrank ℚ K = 12 ∧
+          Module.finrank ℚ L = 12 ∧
+            ¬Nonempty (K ≃+* L) ∧
+              ∃ (T : EuclideanSpace ℝ (K →+* ℂ) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (L →+* ℂ)),
+                (⇑T ''
+                    Set.range fun (u : (𝓞 K)ˣ) =>
+                      WithLp.toLp 2 fun (σ : K →+* ℂ) => Real.log ‖σ ((algebraMap (𝓞 K) K) ↑u)‖) =
+                  Set.range fun (v : (𝓞 L)ˣ) =>
+                    WithLp.toLp 2 fun (τ : L →+* ℂ) => Real.log ‖τ ((algebraMap (𝓞 L) L) ↑v)‖
+info: IsometryTarget.lean:31:0: 'degree_twelve_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3198 jobs).
+degree_twelve_counterexample :
+  ∃ (K : Type) (L : Type) (x : Field K) (x_1 : Field L) (x_2 : NumberField K) (x_3 : NumberField L),
+    NumberField.IsTotallyReal K ∧
+      NumberField.IsTotallyReal L ∧
+        Module.finrank ℚ K = 12 ∧
+          Module.finrank ℚ L = 12 ∧
+            ¬Nonempty (K ≃+* L) ∧
+              ∃ (T : EuclideanSpace ℝ (K →+* ℂ) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (L →+* ℂ)),
+                (⇑T ''
+                    Set.range fun (u : (NumberField.RingOfIntegers K)ˣ) =>
+                      WithLp.toLp 2 fun (σ : K →+* ℂ) =>
+                        Real.log ‖σ ((algebraMap (NumberField.RingOfIntegers K) K) ↑u)‖) =
+                  Set.range fun (v : (NumberField.RingOfIntegers L)ˣ) =>
+                    WithLp.toLp 2 fun (τ : L →+* ℂ) => Real.log ‖τ ((algebraMap (NumberField.RingOfIntegers L) L) ↑v)‖
+'degree_twelve_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.coord_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.again' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.four_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.align_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.align_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.align_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.align_stripe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.fourfold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.cube_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.fbase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.rot_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.shift_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.not_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.finiteI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.base_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.bpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.apos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.shpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.sg_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.sg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.sg_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.sg_not' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.sg_xor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.apos'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.rt_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.rt_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.sign_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.rzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.rone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.rtwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.rprod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.emb_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.emb_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.emb_s' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.emb_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.emb_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.place_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.all_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.rot_zero' depends on axioms: [propext, Quot.sound]
+'Twin.rot_one' depends on axioms: [propext, Quot.sound]
+'Twin.rot_two' depends on axioms: [propext, Quot.sound]
+'Twin.rot_neg_one' depends on axioms: [propext, Quot.sound]
+'Twin.turn_cubic' depends on axioms: [propext, Quot.sound]
+'Twin.turn_cycle' depends on axioms: [propext, Quot.sound]
+'Twin.rot_cubic' depends on axioms: [propext, Quot.sound]
+'Twin.rot_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.factor' depends on axioms: [propext, Quot.sound]
+'Twin.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.bprod' depends on axioms: [propext, Quot.sound]
+'Twin.uv' depends on axioms: [propext, Quot.sound]
+'Twin.map_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.map_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.map_b' depends on axioms: [propext, Quot.sound]
+'Twin.map_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.map_rot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.map_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.map_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.map_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.map_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.cp_deg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.cp_monic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.cp_irr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Res.valIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Res.recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Res.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Res.raw_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Res.raw_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Res.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Res.negOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Res.readnum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Res.valLast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Res.parity_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Res.signals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.map_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.norm_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.pairs_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.pair_logs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.common_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.relative_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.match_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.all_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.image_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Good.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Good.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Good.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Good.div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Good.map_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Good.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Good.put_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Good.of_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Good.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Good.quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Good.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.localMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.noniso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.data_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.data_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.data_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.data_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.match_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.match_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.match_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.match_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.hit_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.hit_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.num_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.lin_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.same_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.match_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.match_grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.basis_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.maps_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Res.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Res.hensel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Res.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Res.radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Res.descSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Res.noSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.patt_zpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.patt_detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.rank11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.dirs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.row0_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.row0_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.row0_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.row0_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.row0_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.row0_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.row0_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.row0_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.row0_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.row0_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.row0_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.row1_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.row1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.row1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.row1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.row1_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.row1_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.row1_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.row1_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.row1_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.row1_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.row1_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.map_qpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.cubicStage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.radicalStage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.map_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.map_oddPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.product_calc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.plain_expr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.piece_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.get_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.shared_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.integral_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.last_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.root_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.relgood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.witness_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Model.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Local hashes, five negative controls, 18 local modules and 28 direct Mathlib imports passed.
+Pinned mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+Pinned plausible 118aa17ee84656b8bd727fef7c458ee8c833385c
+Pinned LeanSearchClient ddf04cf3949fa556442341e87d47f9f6e6074707
+Pinned importGraph e928b72544873815af278d38681b31c0293588e3
+Pinned proofwidgets 106ff4fafc74ef4ac99d81dbf3ab399118f497a5
+Pinned aesop 355695d523e41d0554926416cba2a2b3544fbbc9
+Pinned Qq 6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259
+Pinned batteries f2effa3d803fda822b1f97b806c47cf2adfbcbc2
+Pinned Cli e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204
+176 local theorems checked. ['Classical.choice', 'Quot.sound', 'propext']
+Extra axiom control rejected.
+replaying IsometryTarget with --fresh
+Fresh kernel replay passed for the target with all its imports.
+IsometryTarget.lean: OK
+Twin.lean: OK
+Twin/Align.lean: OK
+Twin/Arch.lean: OK
+Twin/Base.lean: OK
+Twin/Characters.lean: OK
+Twin/Data.lean: OK
+Twin/Fourth.lean: OK
+Twin/Good.lean: OK
+Twin/Local.lean: OK
+Twin/Log.lean: OK
+Twin/Main.lean: OK
+Twin/Res.lean: OK
+Twin/Sat.lean: OK
+Twin/Tables.lean: OK
+Twin/Tower.lean: OK
+Twin/Transfer.lean: OK
+Twin/Witness.lean: OK
+lean-toolchain: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+mathlib.list: OK
+theorems.list: OK
+audit.py: OK
+replay.sh: OK

@@ -1,0 +1,151 @@
+--- version-1.1/paper.tex
++++ version-1.2/paper.tex
+@@ -23,7 +23,7 @@
+ \setlength{\parindent}{1.1em}
+ \setlength{\parskip}{.23em}
+ \author{Willy Nilsson\quad{\small(project direction)}\\[3pt]\small Technical work and manuscript by ChatGPT/Codex}
+-\date{12 December 2026 \quad $\cdot$ \quad Version 1.1}
++\date{13 December 2026 \quad $\cdot$ \quad Version 1.2}
+ 
+ \newcommand{\Q}{\mathbb Q}
+ \newcommand{\A}{\overline{\Q}}
+@@ -52,6 +52,8 @@
+ isomorphisms. A small certificate over finite fields shows that the orthogonal
+ sums are the full lattices. The construction uses no transcendence hypothesis.
+ A Lean proof verifies the existence of the counterexample.
++In compatible embedding coordinates, the isometry is given by an explicit
++rational orthogonal matrix of order three.
+ \end{abstract}
+ 
+ For a totally real number field $K$ write
+@@ -282,7 +284,14 @@
+ \end{tabular}
+ \end{center}
+ Both bit matrices have rank eleven over $\mathbb F_2$. Here is a compact
+-way to reproduce the last step. Interpret each string as a binary integer
++integer certificate: in the printed row order their determinants are
++\[
++               \det M_+=5,\qquad \det M_-=-23.
++\]
++Oddness proves invertibility after reduction modulo two. These determinants
++concern the character matrices, not a basis of the unit lattice or its
++regulator. For another way to reproduce the rank calculation, interpret
++each string as a binary integer
+ with the first bit most significant. Keep one row per highest set bit.
+ For each incoming row, while its highest bit is occupied, take the
+ exclusive-or with that stored row. Store the result if nonzero.
+@@ -296,18 +305,53 @@
+ All eleven positions occur on each side. Thus the hypothesis of
+ Lemma~\ref{split} holds twice. This proves Theorem~\ref{main}. \hfill$\square$
+ 
+-\paragraph{An explicit orthogonal map.}
++\paragraph{An explicit rational orthogonal map.}
+ Index an embedding by $i,\alpha,\beta$, where $\theta$ goes to
+-$\theta_i$ and $s_0,s_1$ have signs $\alpha,\beta$. Within each block $i$
+-take half the signed sums of the four coordinates with respective weights
+-$1,\alpha,\beta,\alpha\beta$. This change of coordinates is orthogonal.
+-Keep the first sum at $i$. For the last three sums, indexed by $j=0,1,2$,
+-put the value from block $i$ into position $i+\epsilon j$.
+-Under this convention the two transformed lattices coincide. Indeed,
+-a unit in $W_j$ contributes only in its own signed sum, and that sum
+-depends on the conjugate $\theta_{i+\epsilon j}$ in exactly the same way
+-on both sides. A base unit contributes only to the first sum.
+-Undoing the transformation for the opposite sign gives the isometry.
++$\theta_i$ and $s_0,s_1$ have signs $\alpha,\beta$. Order each block by
++$(\alpha,\beta)=(+,+),(+,-),(-,+),(-,-)$, and put
++\[
++\begin{aligned}
++ v_0&=(1,1,1,1)^t,& v_\alpha&=(1,1,-1,-1)^t,\\
++ v_\beta&=(1,-1,1,-1)^t,&v_{\alpha\beta}&=(1,-1,-1,1)^t.
++\end{aligned}
++\]
++Define the orthogonal projections
++\[
++ A=\tfrac14(v_0v_0^t+v_\alpha v_\alpha^t),\qquad
++ B=\tfrac14v_\beta v_\beta^t,\qquad
++ C=\tfrac14v_{\alpha\beta}v_{\alpha\beta}^t.
++\]
++Let $S$ act on the three cubic places by $(Sx)_i=x_{i+1}$, with indices
++modulo three.
++
++\begin{proposition}\label{explicitmap}
++In these coordinates the matrix
++\begin{equation}\label{rationalmap}
++                 T=I_3\otimes A+S\otimes B+S^2\otimes C
++\end{equation}
++maps $\Lambda_{K_+}$ onto $\Lambda_{K_-}$. Its entries lie in
++$\tfrac14\Z$, it is orthogonal, it fixes the all-ones vector, and
++it has order exactly three as a matrix on $\R^{12}$.
++\end{proposition}
++\begin{proof}
++The three projections are pairwise orthogonal and sum to $I_4$.
++Since $S^tS=I_3$ and $S^3=I_3$, equation~\eqref{rationalmap} gives
++$T^tT=I_{12}$ and $T^3=I_{12}$. On the beta character space it acts
++by the nontrivial three-cycle $S$, so its order is exactly three.
++The constant character is fixed, in particular the all-ones vector.
++
++For lattice matching, the normalized signed sums with weights
++$1,\alpha,\beta,\alpha\beta$ give orthogonal character coordinates.
++A base unit contributes only to the constant character. A relative unit
++in $W_j$ contributes only to the character $\alpha,\beta,\alpha\beta$
++for $j=0,1,2$, respectively, with a profile depending on
++$\theta_{i+\epsilon j}$. The matching isomorphism
++$E_{+,j}\to E_{-,j}$ preserves this profile. For $j=0$ no shift is needed.
++For $j=1$, shifting the plus profile by $S$ changes $i+1$ to $i+2=i-1$;
++for $j=2$, shifting it by $S^2$ changes $i+2$ to $i+1=i-2$.
++Thus \eqref{rationalmap} realizes the matching on the four summands.
++Lemma~\ref{split} and the certificate show that these are the full lattices.
++\end{proof}
+ 
+ \section{A formal proof of the counterexample}
+ 
+@@ -359,25 +403,43 @@
+ It pins Lean 4.34.1 and the Mathlib revision in \texttt{lake-manifest.json}.
+ The closed target uses only \texttt{propext}, \texttt{Classical.choice}
+ and \texttt{Quot.sound}. The zeta, regulator and class number corollary
+-has a written proof. A separate standard-library Python check,
+-\texttt{verify.py}, verifies the identities and tables and exhausts all
+-$2^{11}-1$ nonempty column products for each sign. No computed class
+-group, regulator or conjectural bound is used.
++has a written proof. The explicit matrix identities in
++Proposition~\ref{explicitmap}, including its exact order, have a written
++linear-algebra proof and a separate exact rational check; those additional
++identities are not assertions of the closed Lean target.
++
++For all finite checks run \texttt{python3 -I -S -B verify\_submission.py}.
++The root \texttt{certxiv.json} selects this portable entry point. It checks
++the submitted source hashes and the original source audit, runs
++\texttt{verify.py}, compares the manuscript, Python and Lean tables, and
++runs the independently implemented \texttt{independent\_check.py}.
++The original verifier exhausts all $2^{11}-1$ nonempty column products
++for each sign. The independent checker uses generic polynomial division,
++direct finite square sets and integer determinants, then checks the
++rational matrix and all twelve character-basis vectors.
++\texttt{orthogonal\_map.json} records its complete integer numerator and
++denominator four. These finite checks complement the separate formal
++replay. No computed class group, regulator or conjectural bound is used.
+ 
+ \paragraph{Credit and disclosure.}
+ Willy Nilsson directed the project. ChatGPT/Codex did the mathematical
+ research, computation, formalization in Lean with Mathlib, and writing.
++Version 1.2 adds ChatGPT's independent certificate audit, exact matrix
++description and portable submission replay; the Lean source remains
++unchanged from version 1.1.
+ No human proof verification or external review is claimed.
+ 
+ \begin{thebibliography}{9}
+ \bibitem{BdS} W.~Bosma and B.~de Smit, \emph{On arithmetically equivalent
+ number fields of small degree}, ANTS V, LNCS \textbf{2369}, Springer,
+-2002, 67--79, especially Theorem~3.
++2002, 67--79, especially Theorem~3,
++\href{https://doi.org/10.1007/3-540-45455-1_6}{doi:10.1007/3-540-45455-1\_6}.
+ \bibitem{Cruz} J.~Cruz, \emph{Classification of totally real number fields
+ via their zeta function, regulator, and log-unit lattice}, 2025,
+ \href{https://arxiv.org/abs/2512.03432v2}{arXiv:2512.03432v2}.
+ \bibitem{dS} B.~de Smit, \emph{Brauer--Kuroda relations for $S$-class
+-numbers}, Acta Arith. \textbf{98} (2001), 133--146.
++numbers}, Acta Arith. \textbf{98} (2001), 133--146,
++\href{https://doi.org/10.4064/aa98-2-3}{doi:10.4064/aa98-2-3}.
+ \bibitem{OAI} OpenAI, \emph{The conjectures of Leopoldt and Gross--Kuz'min},
+ \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf}{12 December 2026 release}, \S15.
+ \bibitem{PARI} The PARI Group, \emph{PARI/GP}, version 2.17.2,

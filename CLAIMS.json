@@ -1,0 +1,104 @@
+{
+  "manuscript_version": "1.2",
+  "source_repository": "WillyNilsson/paper-review",
+  "source_commit": "aec8694f601890141c55b430f49daa37ede489eb",
+  "claims": [
+    {
+      "id": "main-counterexample",
+      "paper_location": "Theorem 1 and abstract",
+      "statement": "There exist totally real degree-12 number fields K,L with no ring equivalence, whose full log-unit lattices are carried onto one another by a real linear ambient isometry.",
+      "evidence_type": "closed Lean theorem; replay required",
+      "declaration": "degree_twelve_counterexample",
+      "source": "IsometryTarget.lean",
+      "hypotheses": [],
+      "formal_scope_note": "Existence is formalized. The displayed radical construction occurs in the proof rather than the target's statement."
+    },
+    {
+      "id": "degrees-and-nonisomorphism",
+      "paper_location": "Section 1",
+      "evidence_type": "Lean subtheorems",
+      "declarations": [
+        "Twin.fields",
+        "Twin.noniso",
+        "Twin.Model.real"
+      ],
+      "sources": [
+        "Twin/Local.lean",
+        "Twin/Arch.lean"
+      ],
+      "note": "Local Hensel witnesses exclude every possible cubic-generator image."
+    },
+    {
+      "id": "integral-saturation",
+      "paper_location": "Lemma 3 and Section 3",
+      "evidence_type": "Lean proof plus independent exact finite arithmetic",
+      "declarations": [
+        "Twin.saturation",
+        "Twin.Res.signals",
+        "Twin.Model.match_fourth",
+        "Twin.Model.all_units"
+      ],
+      "sources": [
+        "Twin/Sat.lean",
+        "Twin/Characters.lean",
+        "Twin/Fourth.lean",
+        "verify.py",
+        "independent_check.py"
+      ],
+      "note": "Rank 11, two invertible parity matrices and fourth-power transfer imply coverage of every unit, not just the eleven displayed ones."
+    },
+    {
+      "id": "ambient-isometry",
+      "paper_location": "Proposition 4 and Section 4",
+      "evidence_type": "Lean construction and exact rational matrix check",
+      "declarations": [
+        "Twin.Model.matching",
+        "Twin.Model.maps_onto"
+      ],
+      "sources": [
+        "Twin/Main.lean",
+        "Twin/Align.lean",
+        "independent_check.py",
+        "orthogonal_map.json"
+      ],
+      "note": "The closed Lean target provides the full ambient lattice isometry. The exact rational formula and order-three identities are additional written/exact-arithmetic assertions, distinguished in the next entry."
+    },
+    {
+      "id": "rational-matrix-order-three",
+      "paper_location": "Proposition 4, equation (4)",
+      "statement": "In the stated embedding coordinates, T=I_3 tensor A+S tensor B+S^2 tensor C has entries in one quarter of the integers, T transpose T=I, T^3=I, T is not I, fixes all ones, and realizes the established full-lattice matching.",
+      "evidence_type": "written proof and exact rational matrix computation; extra identities not asserted by the closed Lean target",
+      "sources": [
+        "paper.tex",
+        "independent_check.py",
+        "orthogonal_map.json",
+        "CERTIFICATE_SUPPLEMENT.md"
+      ],
+      "note": "The checker independently expands the printed Kronecker-sum formula, compares it with the original alignment construction and checks all twelve character-basis transfers. No extra Lean verification scope is claimed."
+    },
+    {
+      "id": "zeta-regulator-class-number",
+      "paper_location": "Corollary 2",
+      "evidence_type": "written proof only",
+      "note": "Klein-group Artin factorization gives zeta equality; isometry gives regulator equality; arithmetic equivalence and the analytic class-number formula give class-number equality. Not part of the closed Lean target."
+    },
+    {
+      "id": "conjecture-identification",
+      "paper_location": "Introduction",
+      "evidence_type": "primary-source comparison",
+      "source_url": "https://arxiv.org/pdf/2512.03432v2",
+      "note": "Printed page 3 conjectures the general totally-real statement; Definition 3.3 gives the matching lattice-isometry notion. The separate Galois theorem is unaffected."
+    }
+  ],
+  "not_claimed": [
+    "minimal degree",
+    "infinitely many examples",
+    "new human peer review",
+    "formal proof of the corollary",
+    "exhaustive novelty search"
+  ],
+  "baseline_manuscript_version": "1.1",
+  "baseline_manuscript_sha256": "78653aa6fd923d07c7f30437fe050b2d8bf2456e2df19e08c0c8ffbf2a596105",
+  "manuscript_sha256": "63f6deb15ea9a900dbf49d0a61aa3c79384d970617bdd411e2e07442aa5cf2e7",
+  "revision_note": "Version 1.2 adds the explicit rational matrix and order-three proposition, integer determinant certificates, and aggregate replay. All eighteen Lean modules and original proof pins are unchanged."
+}

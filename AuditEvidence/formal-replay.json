@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "command": [
+    "bash",
+    "replay.sh",
+    "--cached"
+  ],
+  "lean_threads": 2,
+  "lean_toolchain": "leanprover/lean4:v4.34.1",
+  "mathlib_revision": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "original_inputs_manifest_sha256": "6f52daf883c724fd0c5e58a1d3310eff15859ad139ae333c8a41cc7cbff0eb1b",
+  "submission_manifest_sha256": "40328a592a9ea56ea7edc4a64e61c7532d7742c7e6700fb508c4027c4826c264",
+  "historical_logs_used_as_evidence": false,
+  "return_code": 0,
+  "seconds": 724.7859570710007,
+  "maxrss_kib": 3364744,
+  "checked_on_local_date": "2026-12-13",
+  "timezone": "Europe/Stockholm"
+}

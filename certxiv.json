@@ -1,0 +1,11 @@
+{
+  "checks": [
+    {
+      "run": "verify_submission.py",
+      "timeout_seconds": 45
+    }
+  ],
+  "lean": [
+    "."
+  ]
+}
