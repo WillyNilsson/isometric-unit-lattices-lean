@@ -1,14 +1,16 @@
-import Twin.Witness
-import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Positivity
+module
+
+public import Twin.Witness
+public import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.Positivity
 
 /-!
 Technical work by ChatGPT/Codex. Directed by Willy Nilsson.
 Private draft. The mathematical question is due to José Cruz.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 namespace Twin
 open NumberField
 open scoped NumberField

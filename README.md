@@ -1,5 +1,33 @@
 # Two nonisomorphic totally real fields with isometric log-unit lattices
 
+## New Palomar source edition: migration under validation
+
+This branch contains a separate Lean 4.35.0 source port with canonical Mathlib
+`56a005855ea17e0b0958f73ec801ae140b0a1679`. It adds the independent,
+Mathlib-only [Challenge](IsometricUnitsChallenge.lean), its matching
+[Solution](IsometricUnitsSolution.lean), and a pinned full Palomar mechanical
+preflight. The compared declaration is the original closed counterexample
+for the **entire** unit lattices. It does not substitute a finite-index
+subgroup or add a circular mathematical hypothesis.
+
+The new source edition is licensed **CC BY 4.0**, with the complete legal
+text in [LICENSE](LICENSE). This is a new grant for this source snapshot;
+the earlier repository copies stated no source-license grant. Their
+historical receipts and immutable Git commits remain unchanged. The prior
+manuscript license and source-license history are distinct.
+
+Read [the port record](publication/palomar-port/README.md) for reproduction,
+the original edition, attribution and the current verification boundary.
+Until an exact-commit run passes, the new migration must not inherit the
+historical kernel/certXiv status or be described as Palomar-verified.
+
+## Historical version 1.4 and original verification
+
+The remainder of this section describes the preserved Lean 4.34.1 edition,
+not the new port's compilation status. Run its historical commands only
+after checking out the cited historical commit; its original input hashes
+and audit files deliberately remain unchanged in this new edition.
+
 Version 1.4 · Willy Nilsson directed the project. ChatGPT/Codex did the mathematical work, computation, formalization in Lean with Mathlib, and writing. Version 1.2 added ChatGPT's independent certificate audit and exact rational matrix description. Version 1.3 formally proves the matrix formula, its order, its action on the full unit lattices, and equality of the actual regulators. Version 1.4 clarifies the embedding calculation, citation context and verification provenance; all 31 proof/build inputs are unchanged. The [public repository](https://github.com/WillyNilsson/isometric-unit-lattices-lean) preserves version 1.2 at commit `07e12d518418b195e3f5f6452f817813b0a46b71` and version 1.3 at `f1600f35d675316f24d9c144ffa4a9fc833d37e2`. No human expert proof verification is claimed.
 
 **Recorded venue result:** [certxiv:2612.00070v1](https://certxiv.org/abs/certxiv:2612.00070v1) earned TCB-0 in Lean job `job-b9173f8a9251` at the exact version 1.3 commit above. The public receipt in [audit/v1.4/venue-v1-record.json](audit/v1.4/venue-v1-record.json) distinguishes this 24-module build/kernel run from the earlier finite-only TCB-2 job and from our local full `--fresh` replay. The recorded grade belongs to that checked commit. This prose revision preserves its proof inputs; a new submission has its own venue replay status.
@@ -43,4 +71,4 @@ To rebuild the manuscript, run `pdflatex -interaction=nonstopmode -halt-on-error
 - `Twin/RationalMatrix`, `RealMatrix` and `Explicit` prove the finite matrix identities and identify the matrix with the full-unit-lattice matching.
 - `Twin/RegulatorInvariant` and `Regulator` prove general regulator invariance and specialize it to the actual radical models.
 
-The question and cited results belong to the authors credited in the paper. PARI/GP 2.17.2 helped find data. Its class-group algorithms and output are unnecessary for verification. No license is granted by this copy.
+The question and cited results belong to the authors credited in the paper. PARI/GP 2.17.2 helped find data. Its class-group algorithms and output are unnecessary for verification. The historical copies granted no source license; the new port's source snapshot is covered by the root CC BY 4.0 license, as explained above.

@@ -1,21 +1,23 @@
-import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
-import Mathlib.Algebra.Group.Int.Units
-import Mathlib.Algebra.Polynomial.SpecificDegree
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.ComputeDegree
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.IntervalCases
+module
+
+public import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
+public import Mathlib.Algebra.Group.Int.Units
+public import Mathlib.Algebra.Polynomial.SpecificDegree
+public import Mathlib.RingTheory.AdjoinRoot
+public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.ComputeDegree
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.IntervalCases
 
 /-!
 Technical work by ChatGPT/Codex. Directed by Willy Nilsson.
 Private draft. The mathematical question is due to José Cruz.
 -/
-noncomputable section
+@[expose] public noncomputable section
 namespace Twin
 open Polynomial
 abbrev I := ZMod 3

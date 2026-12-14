@@ -1,13 +1,15 @@
-import Twin.Good
-import Twin.Tower
-import Twin.Data
+module
+
+public import Twin.Good
+public import Twin.Tower
+public import Twin.Data
 
 /-!
 Technical work by ChatGPT/Codex. Directed by Willy Nilsson.
 Private draft. The mathematical question is due to José Cruz.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 namespace Twin
 open NumberField
 open scoped NumberField

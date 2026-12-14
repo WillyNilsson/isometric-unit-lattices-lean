@@ -1,5 +1,9 @@
-import Twin.Data
-import Mathlib.Tactic.NormNum.Prime
+module
+
+public import Twin.Data
+public import Mathlib.Tactic.NormNum.Prime
+
+@[expose] public section
 
 /-!
 Technical work by ChatGPT/Codex. Directed by Willy Nilsson.

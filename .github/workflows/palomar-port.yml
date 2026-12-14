@@ -1,0 +1,72 @@
+name: Number-field Palomar port
+
+on:
+  push:
+    branches:
+      - 'supervisor/2026-12-14-palomar-port'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  full-palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: unit20261214
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
+
+  migrated-source-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.12.14'
+      - name: Install release-pinned Lean manager
+        run: |
+          set -euo pipefail
+          installer="$(mktemp -d)"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$installer/elan.tar.gz"
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  '"$installer/elan.tar.gz" | sha256sum --check
+          tar xzf "$installer/elan.tar.gz" -C "$installer"
+          "$installer/elan-init" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check independent statement and new edition structure
+        run: python3 tools/verify_palomar_port.py structure
+      - name: Fetch only the exact imported Mathlib closure
+        run: |
+          set -euo pipefail
+          mapfile -t roots < <(python3 tools/verify_palomar_port.py mathlib-roots)
+          lake exe cache get "${roots[@]}"
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Compile the full migrated substantive development
+        run: |
+          set -euo pipefail
+          mkdir -p build/palomar-port
+          lake build IsometricUnitsChallenge IsometricUnitsSolution ExplicitTarget 2>&1 | tee build/palomar-port/build.log
+          python3 tools/verify_palomar_port.py audit
+      - name: Replay the whole substantive proof closure with Lean's fresh kernel
+        run: |
+          set -euo pipefail
+          lake env leanchecker --fresh -v ExplicitTarget 2>&1 | tee build/palomar-port/fresh-kernel.log
+      - name: Preserve the port evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: numberfield-palomar-port-evidence
+          path: build/palomar-port/
+          retention-days: 30
+          if-no-files-found: warn

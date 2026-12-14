@@ -1,7 +1,9 @@
-import Twin.Main
-import Twin.RealMatrix
+module
 
-noncomputable section
+public import Twin.Main
+public import Twin.RealMatrix
+
+@[expose] public noncomputable section
 namespace Twin.Explicit
 
 open Matrix

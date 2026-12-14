@@ -1,5 +1,7 @@
-import Twin.Explicit
-import Twin.RegulatorInvariant
+module
+
+public import Twin.Explicit
+public import Twin.RegulatorInvariant
 
 /-!
 # Equality of the actual regulators of the two constructed fields
@@ -9,7 +11,7 @@ transport. No regulator equality or arithmetic-equivalence assumption is
 used as an input.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 namespace Twin.Explicit
 
 open NumberField NumberField.InfinitePlace NumberField.Units Matrix

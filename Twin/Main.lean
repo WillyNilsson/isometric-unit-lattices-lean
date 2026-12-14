@@ -1,5 +1,7 @@
-import Twin.Fourth
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import Twin.Fourth
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 Technical work by ChatGPT/Codex. Directed by Willy Nilsson.
@@ -13,7 +15,7 @@ on the entire ambient space, carrying the exact range of all units onto
 the other range. There is no unital ring map from
 the first to the second.
 -/
-noncomputable section
+@[expose] public noncomputable section
 namespace Twin
 open NumberField
 open scoped NumberField

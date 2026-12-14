@@ -1,14 +1,16 @@
-import Twin.Local
-import Twin.Witness
-import Twin.Tables
-import Twin.Sat
+module
+
+public import Twin.Local
+public import Twin.Witness
+public import Twin.Tables
+public import Twin.Sat
 
 /-!
 Technical work by ChatGPT/Codex. Directed by Willy Nilsson.
 Private draft. The mathematical question is due to José Cruz.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 namespace Twin.Res
 open NumberField
 open scoped NumberField PadicInt

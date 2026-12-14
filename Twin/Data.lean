@@ -1,10 +1,12 @@
-import Twin.Base
+module
+
+public import Twin.Base
 
 /-!
 Technical work by ChatGPT/Codex. Directed by Willy Nilsson.
 Private draft. The mathematical question is due to José Cruz.
 -/
-noncomputable section
+@[expose] public noncomputable section
 namespace Twin
 abbrev J := Fin 11
 abbrev Nine := Fin 9
