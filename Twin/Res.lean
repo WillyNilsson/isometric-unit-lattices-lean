@@ -1,13 +1,15 @@
-import Twin.Base
-import Mathlib.NumberTheory.Padics.Hensel
-import Mathlib.NumberTheory.Padics.RingHoms
-import Mathlib.NumberTheory.LegendreSymbol.Basic
+module
+
+public import Twin.Base
+public import Mathlib.NumberTheory.Padics.Hensel
+public import Mathlib.NumberTheory.Padics.RingHoms
+public import Mathlib.NumberTheory.LegendreSymbol.Basic
 
 /-!
 Technical work by ChatGPT/Codex. Directed by Willy Nilsson.
 Private draft. The mathematical question is due to José Cruz.
 -/
-noncomputable section
+@[expose] public noncomputable section
 namespace Twin.Res
 open Polynomial
 open scoped PadicInt

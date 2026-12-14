@@ -1,0 +1,90 @@
+version: v0.4
+
+project:
+  name: Nonisomorphic totally real degree-twelve fields with isometric full log-unit lattices
+  description: >-
+    There exist two totally real number fields of degree twelve that are not
+    ring-isomorphic, together with a real linear isometric equivalence between
+    their full embedding-coordinate Euclidean spaces carrying the logarithms
+    of all units of one full ring of integers exactly onto those of the other.
+    This gives a counterexample to determination of a totally real field by
+    its Euclidean log-unit lattice. The compared theorem has no mathematical
+    hypotheses and uses standard Mathlib definitions; it does not replace
+    the full unit group by a finite-index subgroup. This source edition ports
+    the previously published arithmetic construction to Lean 4.35.0 and adds
+    an independent Mathlib-only Challenge. The exact matrix formula, its order
+    three, and regulator equality are additional substantive development in
+    the repository, outside the single declaration selected for this entry.
+    No minimal-degree, infinite-family, zeta-function, or class-number result
+    is claimed by this Challenge.
+  authors:
+    - Willy Nilsson
+  responsible_maintainers:
+    - Willy Nilsson
+  license: CC-BY-4.0
+
+classification:
+  arxiv: [math.NT]
+  msc2020: [11R27, 11R04, 11H06]
+
+sources:
+  - title: Two nonisomorphic totally real fields with isometric log-unit lattices
+    type: paper
+    authors: [Willy Nilsson]
+    url: https://certxiv.org/abs/certxiv:2612.00070v2
+    relationship: adapts
+    note: >-
+      This is a new toolchain/module-system port of the same counterexample,
+      not its first presentation or an independent discovery. The manuscript
+      names Willy Nilsson for project direction and ChatGPT/Codex for the
+      mathematics, computation, formalization, and writing. Historical certXiv
+      verification belongs to its exact earlier commit and is not evidence
+      that this migration has passed Palomar.
+  - title: Classification of totally real number fields via their zeta function, regulator, and log-unit lattice
+    type: paper
+    authors: [José Cruz]
+    url: https://arxiv.org/abs/2512.03432v2
+    relationship: background
+    note: >-
+      The counterexample answers the conjecture immediately after Corollary C
+      on page 3. The separate Theorem D concerns real Galois fields under weak
+      Schanuel and is not the assertion contradicted here.
+  - title: On arithmetically equivalent number fields of small degree
+    type: paper
+    authors: [Wieb Bosma, Bart de Smit]
+    relationship: background
+    note: Arithmetic-equivalence and degree-twelve Gassmann-triple context; see the manuscript bibliography.
+  - title: Brauer-Kuroda relations for S-class numbers
+    type: paper
+    authors: [Bart de Smit]
+    relationship: background
+    note: Unit-index methodology cited in the manuscript; the formal target is proved by the explicit arithmetic construction.
+
+related_formalizations:
+  - id: https://github.com/WillyNilsson/isometric-unit-lattices-lean/tree/f1600f35d675316f24d9c144ffa4a9fc833d37e2
+    relationship: adapts
+    note: >-
+      Original verified Lean 4.34.1 development, with 24 authored modules and
+      216 named theorem exports. The present edition preserves its history,
+      ports module visibility and any necessary library compatibility changes,
+      and compares the central full-unit theorem independently.
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: ChatGPT/Codex for the original mathematics, certificates, Lean development and manuscript; ChatGPT for the supervised Palomar migration.
+      note: >-
+        Willy Nilsson supplied research direction, coordination, resources,
+        and publication authorization. No personal mathematical verification
+        by him is implied. The new port's compilation and mechanical results
+        must be read from its exact-commit evidence, separately from historical
+        source receipts.
+
+review:
+  status: self-assessed
+  notes: >-
+    The historical source has recorded AI reviews and kernel evidence. This
+    new migration is under active compiler and mechanical validation; no
+    independent human expert review, Palomar review, registration, or acceptance
+    is claimed. See publication/palomar-port/README.md for the current scope
+    and exact evidence boundary.

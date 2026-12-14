@@ -1,12 +1,14 @@
-import Mathlib.Tactic.NormNum.Prime
-import Twin.Res
-import Twin.Tower
+module
+
+public import Mathlib.Tactic.NormNum.Prime
+public import Twin.Res
+public import Twin.Tower
 
 /-!
 Technical work by ChatGPT/Codex. Directed by Willy Nilsson.
 Private draft. The mathematical question is due to José Cruz.
 -/
-noncomputable section
+@[expose] public noncomputable section
 namespace Twin
 open Res
 open scoped PadicInt

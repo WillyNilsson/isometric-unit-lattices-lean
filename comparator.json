@@ -1,0 +1,6 @@
+{
+  "challenge_module": "IsometricUnitsChallenge",
+  "solution_module": "IsometricUnitsSolution",
+  "theorem_names": ["IsometricUnits.degree_twelve_counterexample"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

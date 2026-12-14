@@ -1,5 +1,9 @@
-import IsometryTarget
-import Twin.Regulator
+module
+
+public import IsometryTarget
+public import Twin.Regulator
+
+@[expose] public section
 
 /-!
 # Explicit degree-twelve counterexample, including regulator equality

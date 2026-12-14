@@ -1,14 +1,16 @@
-import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
-import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
+public import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
+public import Mathlib.Tactic.Group
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 Technical work by ChatGPT/Codex. Directed by Willy Nilsson.
 Private draft. The mathematical question is due to José Cruz.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 namespace Twin
 open NumberField
 open scoped NumberField

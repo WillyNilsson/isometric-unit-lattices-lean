@@ -1,12 +1,14 @@
-import Twin.Base
-import Mathlib.NumberTheory.NumberField.Units.Basic
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Twin.Base
+public import Mathlib.NumberTheory.NumberField.Units.Basic
+public import Mathlib.Tactic.FieldSimp
 
 /-!
 Technical work by ChatGPT/Codex. Directed by Willy Nilsson.
 Private draft. The mathematical question is due to José Cruz.
 -/
-noncomputable section
+@[expose] public noncomputable section
 namespace Twin
 open NumberField Polynomial
 open scoped NumberField

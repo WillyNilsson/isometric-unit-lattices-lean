@@ -1,4 +1,8 @@
-import Twin
+module
+
+public import Twin
+
+@[expose] public section
 
 /-!
 Technical work by ChatGPT/Codex. Directed by Willy Nilsson.

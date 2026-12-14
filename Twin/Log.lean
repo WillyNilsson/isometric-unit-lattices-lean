@@ -1,12 +1,14 @@
-import Twin.Align
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import Twin.Align
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
 Technical work by ChatGPT/Codex. Directed by Willy Nilsson.
 Private draft. The mathematical question is due to José Cruz.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 namespace Twin
 open NumberField
 open scoped NumberField
