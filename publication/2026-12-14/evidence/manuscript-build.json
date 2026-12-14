@@ -1,0 +1,38 @@
+{
+  "started_utc": "2026-12-14T15:49:44.995337+00:00",
+  "finished_utc": "2026-12-14T15:49:48.595947+00:00",
+  "engine": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)",
+  "command": [
+    "pdflatex",
+    "-no-shell-escape",
+    "-interaction=nonstopmode",
+    "-halt-on-error",
+    "main.tex"
+  ],
+  "passes": [
+    {
+      "pass": 1,
+      "return_code": 0
+    },
+    {
+      "pass": 2,
+      "return_code": 0
+    }
+  ],
+  "shell_escape": false,
+  "local_tex_format_map_override_used": true,
+  "external_figure_dependencies": false,
+  "bibliography": "inline thebibliography; no BibTeX run or separate bibliography input",
+  "unresolved_references_or_citations": false,
+  "overfull_boxes": false,
+  "archive_members": [
+    "main.tex"
+  ],
+  "file_sha256": {
+    "main.tex": "ca7a10b7856f70819ca16e7e2801a049938e7b607fe573fd87cabd1e22d2c056",
+    "main.pdf": "ba087423001c939928dad8bae191c0132a9703c70499de1aeb443dbdb31e8ff7",
+    "source.zip": "bfd074b88c8acbc001418e63ac18c9641f0c2e98e7de1cec7f2267483ebab625"
+  },
+  "formal_proof_replayed": false,
+  "submitted": false
+}

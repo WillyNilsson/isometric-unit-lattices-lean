@@ -1,0 +1,28 @@
+{
+  "started_utc": "2026-12-14T15:41:30.719619+00:00",
+  "finished_utc": "2026-12-14T15:41:30.855799+00:00",
+  "seconds": 0.1363417920001666,
+  "command": [
+    "python3",
+    "-I",
+    "-S",
+    "-B",
+    "verify_submission.py"
+  ],
+  "source_commit": "19a75b2da0759f3f6d3324fb5dddc4cf44b0805b",
+  "exit_code": 0,
+  "log_sha256": "a385fe6e78a8be4650c0fb62394797750c9d008a2de4fc5548dffe39f1ae07b2",
+  "status": "pass",
+  "scope": [
+    "source digests and local-source screen",
+    "nine exact relative norm identities",
+    "degrees and three nonisomorphism exclusions",
+    "both eleven-row residue matrices and all 2047 nonempty column products per sign",
+    "manuscript/Python/Lean table agreement",
+    "binary inverses",
+    "negative transcription controls",
+    "independent rational matrix and twelve character-basis vectors"
+  ],
+  "main_theorem_proved_by_this_python_run": false,
+  "lean_kernel_replay_performed": false
+}

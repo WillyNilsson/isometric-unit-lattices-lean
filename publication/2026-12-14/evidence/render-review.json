@@ -1,0 +1,28 @@
+{
+  "observed_utc": "2026-12-14T15:51:37.006806+00:00",
+  "pdf_sha256": "ba087423001c939928dad8bae191c0132a9703c70499de1aeb443dbdb31e8ff7",
+  "pages": 7,
+  "renderer": "pdftoppm -r 100 -png",
+  "visually_inspected_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "reviewer": "ChatGPT AI review",
+  "all_fonts_embedded": true,
+  "font_entries": 25,
+  "tables_within_page": true,
+  "equations_legible": true,
+  "text_clipping_or_overlap_observed": false,
+  "citations_resolved": true,
+  "human_expert_proof_review": false,
+  "notes": [
+    "All seven pages inspected as rendered images, including both certificate tables and disclosure/history.",
+    "Final typography adjustment prevents the AI system name from breaking across lines; pages 6 and 7 re-rendered and inspected afterward.",
+    "PDF metadata contains the title and human author."
+  ]
+}

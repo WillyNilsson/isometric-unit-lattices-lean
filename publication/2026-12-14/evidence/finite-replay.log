@@ -1,0 +1,15 @@
+PASS submission source digests
+Local hashes, five negative controls, 24 local modules and 33 direct Mathlib imports passed.
+B norm 533 a_0 (47, 71, 43) D (3, 29, 87) H 87
+PASS cubic cycle, square products and 9 exact relative norm identities
+PASS both extension degrees and all three exclusions by direct square sets
+PASS distinct square classes from p=29 and cyclic shifts
+PASS orientation +1. 11 exact rows, rank 11, 2047 nonempty products, 3 shifts.
+PASS orientation -1. 11 exact rows, rank 11, 2047 nonempty products, 3 shifts.
+PASS four local rows and 24 square flags
+PASS nine coefficient pairs and TeX norm signs
+PASS 22 full rows in three representations and both pivot sequences [[10, 9, 8, 7, 6, 0, 4, 5, 3, 2, 1], [10, 8, 9, 5, 7, 6, 3, 4, 1, 0, 2]]
+PASS both binary inverses used by Lean
+PASS three single-entry transcription errors detected
+{"binary_matrix_integer_determinants": {"-1": -23, "1": 5}, "character_basis_vectors_checked": 12, "cubic_root_intervals": [[-2, -1], [-1, 0], [1, 2]], "orthogonal_map": "exact rational 12 by 12", "relative_norm_identities": 9, "residue_rows": 22, "status": "PASS"}
+PASS complete finite replay; Lean build and kernel replay are separate.

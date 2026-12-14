@@ -1,0 +1,18 @@
+{
+  "observed_utc": "2026-12-14T15:41:30.498401+00:00",
+  "source_log": "audit/v1.3/formal-replay.log",
+  "source_log_sha256": "5d0bbe8bb2bb198864f97f43757bcedea6bf80b36e661cddebd57443035cba1d",
+  "source_receipt": "audit/v1.3/formal-replay.json",
+  "log_hash_matches_receipt": true,
+  "extraction": "Unprefixed #print axioms output lines only; prefixed lake-build diagnostic repetitions excluded.",
+  "expected_theorem_count": 216,
+  "parsed_theorem_count": 216,
+  "names_exactly_match_theorems_list": true,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_kernel_execution": false,
+  "role": "Re-examination of an archived source-pinned audit, not a new verification run."
+}

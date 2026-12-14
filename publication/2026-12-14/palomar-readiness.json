@@ -1,0 +1,154 @@
+{
+  "observed_utc": "2026-12-14T15:41:30.498401+00:00",
+  "status": "blocked_pending_dedicated_port_and_full_workflow",
+  "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+  "pipeline_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+  "execution_profile": "palomar-standard-v1",
+  "source_baseline": "19a75b2da0759f3f6d3324fb5dddc4cf44b0805b",
+  "current_lean_toolchain": "leanprover/lean4:v4.34.1",
+  "minimum_lean_toolchain": "leanprover/lean4:v4.35.0-rc2",
+  "tracked_lean_file_count": 24,
+  "missing_module_count": 21,
+  "largest_file_physical_lines": 189,
+  "over_10000_lines": false,
+  "file_scan": [
+    {
+      "path": "ExplicitTarget.lean",
+      "physical_lines": 49,
+      "has_module_command": false
+    },
+    {
+      "path": "IsometryTarget.lean",
+      "physical_lines": 31,
+      "has_module_command": false
+    },
+    {
+      "path": "Twin.lean",
+      "physical_lines": 1,
+      "has_module_command": false
+    },
+    {
+      "path": "Twin/Align.lean",
+      "physical_lines": 107,
+      "has_module_command": false
+    },
+    {
+      "path": "Twin/Arch.lean",
+      "physical_lines": 189,
+      "has_module_command": false
+    },
+    {
+      "path": "Twin/Base.lean",
+      "physical_lines": 121,
+      "has_module_command": false
+    },
+    {
+      "path": "Twin/Characters.lean",
+      "physical_lines": 129,
+      "has_module_command": false
+    },
+    {
+      "path": "Twin/Data.lean",
+      "physical_lines": 147,
+      "has_module_command": false
+    },
+    {
+      "path": "Twin/Explicit.lean",
+      "physical_lines": 125,
+      "has_module_command": false
+    },
+    {
+      "path": "Twin/Fourth.lean",
+      "physical_lines": 83,
+      "has_module_command": false
+    },
+    {
+      "path": "Twin/Good.lean",
+      "physical_lines": 85,
+      "has_module_command": false
+    },
+    {
+      "path": "Twin/Local.lean",
+      "physical_lines": 99,
+      "has_module_command": false
+    },
+    {
+      "path": "Twin/Log.lean",
+      "physical_lines": 162,
+      "has_module_command": false
+    },
+    {
+      "path": "Twin/Main.lean",
+      "physical_lines": 85,
+      "has_module_command": false
+    },
+    {
+      "path": "Twin/RationalMatrix.lean",
+      "physical_lines": 72,
+      "has_module_command": true
+    },
+    {
+      "path": "Twin/RealMatrix.lean",
+      "physical_lines": 52,
+      "has_module_command": true
+    },
+    {
+      "path": "Twin/Regulator.lean",
+      "physical_lines": 102,
+      "has_module_command": false
+    },
+    {
+      "path": "Twin/RegulatorInvariant.lean",
+      "physical_lines": 152,
+      "has_module_command": true
+    },
+    {
+      "path": "Twin/Res.lean",
+      "physical_lines": 74,
+      "has_module_command": false
+    },
+    {
+      "path": "Twin/Sat.lean",
+      "physical_lines": 155,
+      "has_module_command": false
+    },
+    {
+      "path": "Twin/Tables.lean",
+      "physical_lines": 84,
+      "has_module_command": false
+    },
+    {
+      "path": "Twin/Tower.lean",
+      "physical_lines": 134,
+      "has_module_command": false
+    },
+    {
+      "path": "Twin/Transfer.lean",
+      "physical_lines": 110,
+      "has_module_command": false
+    },
+    {
+      "path": "Twin/Witness.lean",
+      "physical_lines": 81,
+      "has_module_command": false
+    }
+  ],
+  "scientific_source_modified": false,
+  "port_attempted": false,
+  "full_palomar_workflow_run": false,
+  "challenge_solution_comparator_created": false,
+  "external_submission_attempted": false,
+  "challenge_strategy": "Restate the project-free degree_twelve_counterexample proposition with Mathlib-only imports; compile and compare at the eventual allowed pins before acceptance.",
+  "challenge_limits": {
+    "physical_lines": 1000,
+    "bytes": 102400
+  },
+  "gates": [
+    "Select an allowlisted Mathlib/Lean pin satisfying the minimum and compatible with the proof.",
+    "Migrate all 21 source modules lacking module; check declaration visibility rather than only adding the token.",
+    "Rebuild all project modules and audit the strongest closed targets and their axioms after the port.",
+    "Provide matching Challenge/Solution, comparator.json and formalization.yaml with no own-project transitive imports in Challenge.",
+    "Pass the pinned full PalomarSubmission reusable workflow, including substantive repository scans.",
+    "Resolve code-source licensing separately from the already CC BY 4.0 manuscript; record human author/ORCID and AI methodology accurately."
+  ]
+}

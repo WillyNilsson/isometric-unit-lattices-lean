@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "baseline_commit": "19a75b2da0759f3f6d3324fb5dddc4cf44b0805b",
+  "principal_target": {
+    "file": "ExplicitTarget.lean",
+    "theorem": "degree_twelve_explicit_counterexample",
+    "statement": "∃ (K L : Type) (_ : Field K) (_ : Field L) (_ : NumberField K) (_ : NumberField L),\n      IsTotallyReal K ∧ IsTotallyReal L ∧\n      Module.finrank ℚ K = 12 ∧ Module.finrank ℚ L = 12 ∧\n      (¬ Nonempty (K ≃+* L)) ∧ NumberField.Units.regulator K = NumberField.Units.regulator L ∧\n      ∃ (σ : ZMod 3 × (Bool × Bool) ≃ (K →+* ℂ))\n        (τ : ZMod 3 × (Bool × Bool) ≃ (L →+* ℂ))\n        (T : EuclideanSpace ℝ (K →+* ℂ) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (L →+* ℂ)),\n        T '' Set.range (fun u : (𝓞 K)ˣ =>\n          WithLp.toLp 2 (fun φ : K →+* ℂ => Real.log ‖φ (u : K)‖)) =\n          Set.range (fun v : (𝓞 L)ˣ =>\n          WithLp.toLp 2 (fun ψ : L →+* ℂ => Real.log ‖ψ (v : L)‖)) ∧\n        ∀ x : EuclideanSpace ℝ (K →+* ℂ), (fun z => T x (τ z)) =\n          Twin.Explicit.realMatrix *ᵥ (fun z => x (σ z))",
+    "mathematical_hypotheses": [],
+    "closed": true,
+    "separate_matrix_certificate": "degree_twelve_matrix_certificate"
+  },
+  "core_refutation": {
+    "file": "IsometryTarget.lean",
+    "theorem": "degree_twelve_counterexample",
+    "statement": "∃ (K L : Type) (_ : Field K) (_ : Field L) (_ : NumberField K) (_ : NumberField L),\n      IsTotallyReal K ∧ IsTotallyReal L ∧\n      Module.finrank ℚ K = 12 ∧ Module.finrank ℚ L = 12 ∧\n      (¬ Nonempty (K ≃+* L)) ∧\n      ∃ T : EuclideanSpace ℝ (K →+* ℂ) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (L →+* ℂ),\n        T '' Set.range (fun u : (𝓞 K)ˣ =>\n          WithLp.toLp 2 (fun σ : K →+* ℂ => Real.log ‖σ (u : K)‖)) =\n          Set.range (fun v : (𝓞 L)ˣ =>\n          WithLp.toLp 2 (fun τ : L →+* ℂ => Real.log ‖τ (v : L)‖))",
+    "closed": true
+  },
+  "claims": [
+    {
+      "id": "actual_number_fields",
+      "claim": "Two actual totally real degree-12 number fields exist; no ring equivalence exists between them.",
+      "formal_declarations": [
+        "degree_twelve_counterexample",
+        "degree_twelve_explicit_counterexample",
+        "Twin.fields",
+        "Twin.noniso"
+      ],
+      "paths": [
+        "IsometryTarget.lean",
+        "ExplicitTarget.lean",
+        "Twin/Local.lean",
+        "Twin/Tower.lean"
+      ],
+      "coverage": "Lean closed target"
+    },
+    {
+      "id": "all_unit_lattices",
+      "claim": "A real linear isometric equivalence sends the logarithmic image of every ring-of-integers unit exactly onto the other field's full logarithmic image.",
+      "formal_declarations": [
+        "Twin.saturation",
+        "Twin.Model.match_fourth",
+        "Twin.Model.all_units",
+        "Twin.Model.maps_onto",
+        "degree_twelve_counterexample"
+      ],
+      "paths": [
+        "Twin/Sat.lean",
+        "Twin/Fourth.lean",
+        "Twin/Main.lean",
+        "IsometryTarget.lean"
+      ],
+      "coverage": "Lean closed target; finite witnesses plus saturation, not only a selected-unit span"
+    },
+    {
+      "id": "exact_matrix",
+      "claim": "After explicit embedding enumerations the full-lattice map is the displayed rational matrix cast to the reals.",
+      "formal_declarations": [
+        "degree_twelve_explicit_counterexample",
+        "Twin.Explicit.matching_coordinates",
+        "Twin.Explicit.matrix_maps_all_units"
+      ],
+      "paths": [
+        "ExplicitTarget.lean",
+        "Twin/Explicit.lean"
+      ],
+      "coverage": "Lean closed target"
+    },
+    {
+      "id": "matrix_order",
+      "claim": "The rational matrix is orthogonal, has cube 1 and exact order 3, fixes the all-ones vector, and has integer numerator divided by 4.",
+      "formal_declarations": [
+        "degree_twelve_matrix_certificate"
+      ],
+      "paths": [
+        "ExplicitTarget.lean",
+        "Twin/RationalMatrix.lean",
+        "Twin/RealMatrix.lean"
+      ],
+      "coverage": "Separate Lean closed matrix certificate",
+      "qualification": "Order 3 is a matrix statement in common coordinates, not iteration of an inter-field map with differently indexed source and target."
+    },
+    {
+      "id": "actual_regulators",
+      "claim": "The actual Mathlib NumberField.Units.regulator values of the constructed fields are equal.",
+      "formal_declarations": [
+        "Twin.RegulatorInvariant.regulator_eq",
+        "Twin.Explicit.model_regulators",
+        "degree_twelve_explicit_counterexample"
+      ],
+      "paths": [
+        "Twin/RegulatorInvariant.lean",
+        "Twin/Regulator.lean",
+        "ExplicitTarget.lean"
+      ],
+      "coverage": "Lean closed target; equality is proved, not assumed"
+    },
+    {
+      "id": "zeta_class_number",
+      "claim": "The displayed pair has equal Dedekind zeta functions and class numbers.",
+      "formal_declarations": [],
+      "paths": [
+        "paper.tex"
+      ],
+      "coverage": "Written proof only; not a conclusion of the Lean targets",
+      "reason": "Artin formalism for the biquadratic extensions and the analytic class number formula."
+    },
+    {
+      "id": "named_conjecture",
+      "claim": "This is a counterexample to the unnumbered general totally real isometry conjecture following Corollary C in Cruz.",
+      "formal_declarations": [
+        "degree_twelve_counterexample"
+      ],
+      "paths": [
+        "IsometryTarget.lean",
+        "paper.tex"
+      ],
+      "coverage": "Source-to-theorem correspondence assessed by AI source review",
+      "external_source": "https://arxiv.org/html/2512.03432v2",
+      "source_locators": [
+        "Section 1.1.2, paragraph immediately following Corollary C",
+        "Definitions 3.3 and 3.4"
+      ],
+      "qualification": "Cruz's separate Theorem D assumes weak Schanuel and real Galois fields of degree greater than 3; this non-Galois pair does not refute it."
+    }
+  ],
+  "excluded_claims": [
+    "Minimum possible degree",
+    "Infinite family",
+    "Exhaustive novelty search",
+    "Lean verification of zeta or class-number equality",
+    "New kernel replay in this preparation",
+    "Independent human expert verification"
+  ],
+  "verification": {
+    "new_finite_replay": "evidence/finite-replay.json",
+    "historical_216_declaration_audit": "evidence/historical-axiom-audit.json",
+    "current_venue_observation": "evidence/venue-v2-observation.json",
+    "source_identity": "evidence/source-preservation.json"
+  }
+}
