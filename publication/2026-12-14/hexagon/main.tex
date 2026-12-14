@@ -1,0 +1,546 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[unicode,colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={Two nonisomorphic totally real fields with isometric log-unit lattices},
+  pdfauthor={Willy Nilsson},
+  pdfsubject={Number fields, full log-unit lattice isometry and formal verification},
+  pdfkeywords={number theory, units, lattices, regulators, Lean}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\diam}{\operatorname{diam}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{.23em}
+\author{Willy Nilsson\\[3pt]\small Independent researcher}
+\date{14 December 2026 \quad $\cdot$ \quad Version 1.5 submission draft}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\overline{\Q}}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gr}{\mathcal G}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\mone}{\mathbf 1}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\U}{\mathcal U}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{\vspace{-6mm}Two nonisomorphic totally real fields\\with isometric log-unit lattices}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct two totally real fields of degree twelve with isometric log-unit
+lattices. They are nonisomorphic, which disproves a conjecture of Cruz.
+Both are biquadratic over the real cubic subfield of the seventh cyclotomic
+field. We match three pairs of relative unit lattices by different field
+isomorphisms. A small certificate over finite fields shows that the orthogonal
+sums are the full lattices. The construction uses no transcendence hypothesis.
+In compatible embedding coordinates, the isometry is given by an explicit
+rational orthogonal matrix of order three. Lean verifies the counterexample,
+the exact matrix formula and its order, and equality of the two regulators.
+\end{abstract}
+
+For a totally real number field $K$ write
+\[
+  \Lambda_K=\big\{(\log|\tau(u)|)_{\tau:K\hookrightarrow\R}:
+                         u\in\calO_K^\times\big\},
+\]
+with the Euclidean metric. Cruz conjectured that the isometry class of
+$\Lambda_K$ determines $K$ \cite[question 2 and the paragraph after
+Corollary C, pp.~2--3]{Cruz}. An isometry here gives bases with equal
+Gram matrices, precisely as in \cite[Definition 3.3]{Cruz}.
+
+Put $\theta=2\cos(2\pi/7)$ and $F=\Q(\theta)$. Write $\theta_i=\sigma^i\theta$,
+where $\sigma(\theta)=\theta^2-2$ and $i\in\Z/3\Z$. Set
+\[
+ B_i=(3+\theta_i)(4+\theta_i),\qquad a_i=B_iB_{i+1},\qquad
+ (d_0,d_1,d_2)=(3,29,87).
+\]
+
+\begin{theorem}\label{main}
+The two fields
+\[
+   K_+=F(\sqrt{3a_0},\sqrt{29a_1}),\qquad
+   K_-=F(\sqrt{3a_0},\sqrt{29a_2})
+\]
+are totally real of degree twelve. They are nonisomorphic and their log-unit
+lattices are isometric.
+\end{theorem}
+\begin{corollary}
+The displayed fields have the same Dedekind zeta function, regulator and
+class number.
+\end{corollary}
+
+The construction has a geometric explanation. Restricting the twelve
+embeddings to $F$ partitions the coordinates into three groups of four.
+In each group, the four sign patterns of the square roots give four
+orthogonal directions. We permute the three groups differently in each
+direction. This preserves lengths. The problem is to preserve the
+\emph{integral} lattice. The certificate below rules out all possible
+extra cosets, including those of order two.
+
+\paragraph{Context and method.}
+Bosma and de Smit classify the nineteen Gassmann triples of degree at
+most fifteen; six have degree twelve \cite[Theorem~3]{BdS}. These triples
+describe the Galois configurations of nonisomorphic arithmetically
+equivalent fields. Their Theorem~1 also bounds the possible class-number
+quotients. The additional task here is to identify the full Euclidean
+\emph{integral} log-unit lattices of the displayed pair.
+
+De Smit derives unit-index formulas for Brauer--Kuroda class-number
+relations from homomorphisms of permutation modules \cite[\S\S1--2]{dS}.
+Our subgroup $H$ below uses base units and relative norm kernels modulo
+signs. We prove $4\U_K\subset H$ directly and certify $H=\U_K$ by
+residue characters; this proves the required integral saturation.
+
+Cruz's separate Theorem~D assumes the weak Schanuel conjecture and
+concerns real Galois extensions of $\Q$ of degree greater than three:
+their log-unit lattices are similar if and only if the fields are
+isomorphic \cite[Theorem~D]{Cruz}. Our non-Galois pair settles the general
+isometry conjecture above and is compatible with that theorem and
+with the equal-invariant conclusion of his conditional Corollary~C.
+The question arose while studying the regulator results in \cite{OAI};
+our proof below is independent of them. PARI/GP aided the search for units \cite{PARI}.
+All data for a direct proof are printed here.
+
+\section{The fields}
+
+The minimal polynomial of $\theta$ is
+$f(X)=X^3+X^2-2X-1$. Indeed the cyclotomic relation gives $f(\theta)=0$,
+and $f$ has no rational root. The three roots are the $\theta_i$. They all
+lie in $(-2,2)$, so every $B_i$ is totally positive. Their product is
+$(-f(-3))(-f(-4))=13\cdot41=533$. Thus, for $\epsilon=\pm1$,
+\[
+ s_j=\sqrt{d_j a_{\epsilon j}},\qquad
+ s_0s_1s_2=87\cdot533,\qquad
+ E_{\epsilon,j}=F(s_j)\subset K_\epsilon.
+\]
+We take positive square roots at the indicated real embedding and suppress
+$\epsilon$ in $s_j$.
+
+Here is a local check of the degrees and nonisomorphism. If $x$ is a
+simple root of $f$ modulo an odd prime $p$, it gives an embedding
+$F\hookrightarrow\Q_p$ by Hensel's lemma. Each nonzero square residue
+of a radicand permits either lift of its square root, and a nonsquare residue
+prevents a lift. In the table, a star marks a nonsquare. Each $x$ is simple.
+\[
+\begin{array}{rr|rrr|rrr}
+ p& x & 3a_0 & 3a_1 & 3a_2 & 29a_0 & 29a_1 & 29a_2\\\midrule
+ 43&8&39^*&17&25&33^*&21&41\\
+ 71&4&4&7^*&63^*&15&44^*&41^*\\
+ 97&41&4&23^*&52^*&71^*&93&50\\
+ 113&79&95&5^*&77&52&86^*&104
+\end{array}
+\]
+The first row proves that $3a_0$ is nonsquare in $F$. The second embeds
+$F(s_0)$ into $\Q_{71}$ but neither second radical can occur there.
+Both degrees are therefore twelve. The four sign choices over each real
+embedding give total reality. Over $F$ the Galois group is the Klein
+four group, with the three quadratic subfields $E_{\epsilon,j}$.
+
+Suppose $\psi:K_+\to K_-$ were an isomorphism. Its value at $\theta$
+is one of $\theta_0,\theta_1,\theta_2$. Embed $K_-$ into $\Q_{97}$
+using row three. Since $\psi(s_0)^2=3\psi(a_0)$, the starred entries in
+that row force $\psi(\theta)=\theta_0$. With row four we can embed $K_-$
+into $\Q_{113}$, but then $\psi(\sqrt{29a_1})^2=29a_1$ is impossible.
+Row three embeds both fields into $\Q_{97}$ and excludes the conjugate
+$\sqrt{3a_1}$ from both, so neither field is normal over $\Q$.
+
+For each fixed $j$, the map $\sigma^{-2j}$ on $F$ extends to an isomorphism
+$E_{+,j}\to E_{-,j}$ by matching the displayed radicals. The identity
+\begin{equation}\label{zeta}
+  \zeta_{K_\epsilon}\zeta_F^2=\prod_{j=0}^2\zeta_{E_{\epsilon,j}}
+\end{equation}
+follows by counting the four characters of the Klein group. The sum of
+the three quadratic permutation characters is the regular character plus
+two trivial characters. Artin formalism over $F$ gives the identity,
+including the ramified factors. The two zeta functions agree.
+
+\section{When the orthogonal sum is integral}
+
+In a totally real field $M$, write $\U_M=\calO_M^\times/\{\pm1\}$
+additively. Logarithms identify this group with $\Lambda_M$. For a
+totally real biquadratic extension $K/F$ denote the quadratic subfields
+by $E_j$ and set
+\[
+  W_j=\ker(N_{E_j/F}:\U_{E_j}\longrightarrow\U_F).
+\]
+In particular a unit of relative norm $-1$ belongs to $W_j$.
+
+\begin{lemma}\label{split}
+The subgroup $H=\U_F+W_0+W_1+W_2$ of $\U_K$ is an orthogonal direct
+sum, and $4\U_K\subset H$. If the images of $[K:\Q]-1$ elements of $H$
+are independent in $\U_K/2\U_K$, then $H=\U_K$.
+\end{lemma}
+
+\begin{proof}
+The Klein group acts by permuting log coordinates. The four summands
+transform by its four distinct real characters. Indeed, the nontrivial
+automorphism $\rho_j$ of $E_j/F$ acts by $-1$ on $W_j$.
+Thus any two different summands are orthogonal. For $v\in\U_K$,
+\begin{equation}\label{norms}
+ 4v=N_{K/F}v+\sum_{j=0}^2(1-\rho_j)N_{K/E_j}v .
+\end{equation}
+To check this, $(1-\rho_j)N_{K/E_j}=2N_{K/E_j}-N_{K/F}$,
+and the three order-two subgroups together count the identity three
+times and each other element once. Each difference in \eqref{norms}
+has trivial relative norm. Dirichlet's unit theorem gives the rank
+$[K:\Q]-1$. Independence therefore gives
+$\U_K=H+2\U_K=H+4\U_K=H$.
+\end{proof}
+
+When $H=\U_K$ for each sign, the isometry in Theorem~\ref{main} follows.
+Use the identity on $\U_F$ and the three separate isomorphisms of
+$E_{+,j}$ with $E_{-,j}$ on the three kernels. Each respects the relative
+norm up to its automorphism of $F$. An inner product computed in $F$
+is multiplied by four in $K_\epsilon$, and one computed in $E_{\epsilon,j}$
+by two, since each embedding occurs with that multiplicity. These factors
+are the same on both sides. By orthogonality the direct sum is an isometry.
+The covolume is $\sqrt{12}$ times the regulator in each field.
+
+The formal regulator comparison uses an equivalent determinant argument.
+For eleven units $u_1,\ldots,u_{11}$, let $A(u)$ have first row
+$\mone^t$ and subsequent rows the transposes of their log vectors.
+Then $|\det A(u)|$ is twelve times the regulator of the family.
+If $y_i=Tx_i$ and $T\mone=\mone$, then $A(v)=A(u)T^t$.
+The orthogonal map therefore preserves this absolute determinant.
+For a family independent modulo signs, its regulator is a positive
+integer multiple of the field regulator: the integer is the index
+of the subgroup generated by the units and the torsion. Transporting
+a fundamental family in each direction gives both inequalities
+$R_{K_-}\leq R_{K_+}$ and $R_{K_+}\leq R_{K_-}$.
+
+Equality of class numbers now follows from \eqref{zeta} and the analytic class number
+formula, since arithmetic equivalence also gives equal discriminants and
+the roots of unity on both sides are $\pm1$.
+
+\section{The certificate}
+
+For an integer triple $P=(p_0,p_1,p_2)$ let
+$P(T)=p_0+p_1T+p_2T^2$. Begin with $\theta_0,\theta_1$, which
+are units by the constant term of $f$. In each of the following nine rows put
+\[
+  \eta=\frac{A(\theta_{\epsilon j})+C(\theta_{\epsilon j})s_j}{2},
+  \qquad d=d_j .
+\]
+The rightmost entry is the relative norm. Negative norms matter here.
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{r r@{\quad}r@{\quad}r}
+\toprule
+$d$& $A$ & $C$ & $n$\\\midrule
+3 & $(2378,3372,-4236)$ & $(172,256,-316)$ & $1$\\
+ & $(73390,-18132,-32664)$ & $(8664,-2140,-3856)$ & $1$\\
+ & $(788,1224,-312)$ & $(34,-2,-68)$ & $1$\\[2pt]
+29 & $(451,1238,498)$ & $(5,15,8)$ & $-1$\\
+ & $(6164,8836,-11044)$ & $(150,214,-268)$ & $-1$\\
+ & $(59181,-14614,-26338)$ & $(2247,-555,-1000)$ & $1$\\[2pt]
+87 & $(209266,89088,-206016)$ & $(3928,1000,-3328)$ & $1$\\
+ & $(2469635884,-5080494108,-3579703392)$ & $(97334002,9651846,-24625352)$ & $1$\\
+ & $(2945950585336,8255867178024,3674371304448)$ & $(22193396010,62217327478,27692919564)$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+To verify all nine rows it suffices to reduce
+\begin{equation}\label{unit}
+   A(T)^2-d(47+71T+43T^2)C(T)^2\equiv 4n\pmod{f(T)}.
+\end{equation}
+Indeed, $a_0=47+71\theta+43\theta^2$. One can multiply triples by
+using $T^3=1+2T-T^2$ and $T^4=-1-T+3T^2$.
+Thus $\eta$ solves the monic equation $Y^2-A(\theta_{\epsilon j})Y+n=0$
+over $\calO_F$ and its inverse is integral. This verifies membership in
+$W_j$, without choosing fundamental units in any of the fields.
+
+We now give the independent square tests. A row $(p,x,r,s,t)$ specifies
+a reduction of $(\theta,s_0,s_1,s_2)$ to $(x,r,s,t)$ modulo $p$.
+Compute $x_0=x$, $x_{i+1}=x_i^2-2$ and use $x_i$ in place of $\theta_i$.
+The checks are
+\[
+ f(x)=0,\quad f'(x)\ne0,\quad
+ (r^2,s^2,t^2)=(3a_0,29a_\epsilon,87a_{-\epsilon}),\qquad
+ rst=87\cdot533\quad\text{in }\mathbb F_p .
+\]
+Each $p$ is prime, $p\equiv1\bmod4$, and $rst\ne0$. As above we
+lift the first two radicals. The product condition gives exactly the
+indicated reduction of the third. This last check avoids any choice
+of incompatible signs.
+
+Read the columns as $\theta_0,\theta_1$ and the nine units in order.
+A bit is $0$ for a square and $1$ for a nonsquare. It is obtained by
+raising the reduction to $(p-1)/2$ and reading $+1,-1$ respectively.
+A global unit is a $p$-adic unit under the lifted embedding. Since $-1$
+is a square in every listed residue field, the bit is a linear functional
+on $\U_{K_\epsilon}/2\U_{K_\epsilon}$.
+
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rrrrrl@{\qquad}rrrrrl}
+\toprule
+\multicolumn{6}{c}{$K_+$}&\multicolumn{6}{c}{$K_-$}\\
+\cmidrule(r){1-6}\cmidrule(l){7-12}
+$p$&$x$&$r$&$s$&$t$&bits& $p$&$x$&$r$&$s$&$t$&bits\\\midrule
+97&41&2&44&21&\texttt{11011101011} & 97&41&2&27&45&\texttt{11011010100}\\
+113&9&23&39&91&\texttt{01111100101} & 113&79&35&45&91&\texttt{11110101101}\\
+197&158&41&25&61&\texttt{01010111000} & 197&95&51&25&22&\texttt{10101111001}\\
+337&143&87&152&223&\texttt{10010000110} & 281&47&25&132&117&\texttt{11110001010}\\
+421&116&198&96&295&\texttt{11010100001} & 337&143&87&25&237&\texttt{10010100010}\\
+433&425&199&38&179&\texttt{01010111001} & 421&116&198&161&53&\texttt{11010011111}\\
+461&434&29&131&343&\texttt{10010011010} & 433&425&199&12&206&\texttt{01010010100}\\
+617&346&154&43&235&\texttt{10000110011} & 461&266&63&108&118&\texttt{01110010010}\\
+701&388&245&231&463&\texttt{00000001010} & 617&16&67&62&235&\texttt{01000001011}\\
+757&294&319&337&358&\texttt{11001100100} & 701&485&93&231&172&\texttt{00100001100}\\
+797&100&261&292&491&\texttt{01010001010} & 769&594&104&194&90&\texttt{11000010100}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both bit matrices have rank eleven over $\mathbb F_2$. Here is a compact
+integer certificate: in the printed row order their determinants are
+\[
+               \det M_+=5,\qquad \det M_-=-23.
+\]
+Oddness proves invertibility after reduction modulo two. These determinants
+concern the character matrices, not a basis of the unit lattice or its
+regulator. For another way to reproduce the rank calculation, interpret
+each string as a binary integer
+with the first bit most significant. Keep one row per highest set bit.
+For each incoming row, while its highest bit is occupied, take the
+exclusive-or with that stored row. Store the result if nonzero.
+The successive highest set bits, numbered from zero on the right, are
+\[
+\begin{aligned}
+ K_+ &: \quad 10,9,8,7,6,0,4,5,3,2,1,\\
+ K_- &: \quad 10,8,9,5,7,6,3,4,1,0,2.
+\end{aligned}
+\]
+All eleven positions occur on each side. Thus the hypothesis of
+Lemma~\ref{split} holds twice. This proves Theorem~\ref{main}. \hfill$\square$
+
+\paragraph{An explicit rational orthogonal map.}
+Index an embedding by $i,\alpha,\beta$, where $\theta$ goes to
+$\theta_i$ and $s_0,s_1$ have signs $\alpha,\beta$. Order each block by
+$(\alpha,\beta)=(+,+),(+,-),(-,+),(-,-)$, and put
+\[
+\begin{aligned}
+ v_0&=(1,1,1,1)^t,& v_\alpha&=(1,1,-1,-1)^t,\\
+ v_\beta&=(1,-1,1,-1)^t,&v_{\alpha\beta}&=(1,-1,-1,1)^t.
+\end{aligned}
+\]
+Define the orthogonal projections
+\[
+ A=\tfrac14(v_0v_0^t+v_\alpha v_\alpha^t),\qquad
+ B=\tfrac14v_\beta v_\beta^t,\qquad
+ C=\tfrac14v_{\alpha\beta}v_{\alpha\beta}^t.
+\]
+Let $S$ act on the three cubic places by $(Sx)_i=x_{i+1}$, with indices
+modulo three.
+
+\begin{proposition}\label{explicitmap}
+In these coordinates the matrix
+\begin{equation}\label{rationalmap}
+                 T=I_3\otimes A+S\otimes B+S^2\otimes C
+\end{equation}
+maps $\Lambda_{K_+}$ onto $\Lambda_{K_-}$. Its entries lie in
+$\tfrac14\Z$, it is orthogonal, it fixes the all-ones vector, and
+it has order exactly three as a matrix on $\R^{12}$.
+\end{proposition}
+\begin{proof}
+The three projections are pairwise orthogonal and sum to $I_4$.
+Since $S^tS=I_3$ and $S^3=I_3$, equation~\eqref{rationalmap} gives
+$T^tT=I_{12}$ and $T^3=I_{12}$. On the beta character space it acts
+by the nontrivial three-cycle $S$, so its order is exactly three.
+The constant character is fixed, in particular the all-ones vector.
+
+Write $\tau_{\epsilon,i,\alpha,\beta}$ for the indicated embedding of
+$K_\epsilon$, and $s_{\epsilon,j}$ for its displayed $j$th radical.
+Let $\chi_0=\alpha$, $\chi_1=\beta$, and $\chi_2=\alpha\beta$.
+The isomorphism $\varphi_j:E_{+,j}\to E_{-,j}$ restricts to
+$\sigma^{-2j}$ on $F$ and sends $s_{+,j}$ to $s_{-,j}$. Its precise
+effect on embeddings is
+\begin{equation}\label{embeddingmatch}
+ \bigl(\tau_{-,i,\alpha,\beta}|_{E_{-,j}}\bigr)\circ\varphi_j
+ =\tau_{+,i-2j,\alpha,\beta}|_{E_{+,j}}
+ =\tau_{+,i+j,\alpha,\beta}|_{E_{+,j}}.
+\end{equation}
+Indeed, both sides send $\theta$ to $\theta_{i-2j}$ and $s_{+,j}$ to
+$\chi_j\sqrt{d_j a_{i-j}}$, with the positive real square root.
+Agreement on these generators proves the equality on the entire
+quadratic field. In particular, for any unit $u=a+b s_{+,j}$ with
+$a,b\in F$, the map also changes its coefficients to
+$\sigma^{-2j}a,\sigma^{-2j}b$. Thus
+\[
+ \log|\tau_{-,i,\alpha,\beta}(\varphi_j(u))|
+ =\log|\tau_{+,i+j,\alpha,\beta}(u)|.
+\]
+
+The normalized signed sums with weights $1,\alpha,\beta,\alpha\beta$
+give orthogonal character coordinates. A base unit contributes only
+to the constant character. A unit in $W_j$ contributes only to
+$\chi_j$: its two conjugate values over $F$ have product $\pm1$, so
+their absolute logarithms are opposite. Equation~\eqref{embeddingmatch}
+therefore shifts its whole character profile by $S^j$, including for
+arbitrary relative units, not only the nine certificate witnesses.
+The constant and alpha characters are fixed, the beta character uses
+$S$, and the alpha-beta character uses $S^2$. This gives
+\eqref{rationalmap} on the four summands. Lemma~\ref{split} and the
+certificate show that these are the full lattices.
+\end{proof}
+
+\section{A formal proof of the counterexample}
+
+The file \texttt{IsometryTarget.lean} states
+\texttt{degree\_twelve\_counterexample} directly in Mathlib's notation.
+It asks for two number fields of degree twelve, both totally real, with
+no ring equivalence, and a real linear isometric equivalence between the
+Euclidean spaces indexed by their complex embeddings. This map must send
+the range of $u\mapsto(\log\|\tau(u)\|)_\tau$ on \emph{all} units of the
+first field exactly onto the corresponding range for the second.
+Total reality identifies this metric with the one in Theorem~\ref{main}.
+The final statement is existential. The proof constructs the displayed
+towers internally.
+
+The extended closed target in \texttt{ExplicitTarget.lean} retains these
+conclusions and supplies embedding enumerations in which the ambient map
+is exactly the real cast of \eqref{rationalmap}. It also proves equality
+of \texttt{NumberField.Units.regulator} for the constructed fields.
+A separate closed matrix certificate proves orthogonality, exact order
+three, preservation of the constant vector and the denominator-four formula.
+
+Here are two details of the formal argument. First, the cubic generator
+can be any of the three roots, as a simultaneous cyclic relabeling leaves
+the construction unchanged. Lean obtains one by the intermediate value
+theorem. The extensions are built from the quotient by $f$ followed by
+two quadratic algebras. The local argument in Section~1 proves that they
+are fields and excludes every homomorphism in the indicated direction.
+
+Second, the proof uses the coordinate transformation directly. Denote by
+$\chi_j$ the three nonconstant weights from the end of Section~3. For
+$x\in K_\epsilon^\times$, let $P_{j,+}$ and $P_{j,-}$ at each cubic place
+be the two products of its images for which $\chi_j$ is $+1$ and $-1$,
+respectively. These are conjugate values of $N_{K_\epsilon/E_{\epsilon,j}}x$.
+If $x$ is a unit, their quotient gives the $j$th difference in
+\eqref{norms}. To transfer it, expand
+\[
+ x=(A+B s_0)+(C+D s_0)s_1,\qquad A,B,C,D\in F.
+\]
+For example, the two products for $\chi_2=\alpha\beta$ are
+\[
+ A^2+D^2s_0^2s_1^2-B^2s_0^2-C^2s_1^2
+       \ \pm\ 2(AD-BC)s_0s_1 .
+\]
+Here $s_0s_1=B_1s_2$ for the plus field and $B_0s_2$ for the minus
+field, using the positive real branches. Thus these products can be
+evaluated in the other field after the appropriate shift of the cubic
+place. The other two cases follow by pairing opposite values of one sign.
+Integrality of each product and its inverse transfers by the matching
+embeddings. Together with the full norm this realizes four times every
+log vector on the other side. The two invertible bit matrices then
+remove the factor four using Dirichlet's theorem. Lean checks the table
+entries by kernel reduction and verifies explicit binary inverses.
+
+\paragraph{Reproduction.}
+Run \texttt{bash replay.sh} in a fresh copy of the
+\href{https://github.com/WillyNilsson/isometric-unit-lattices-lean}{public proof repository}.
+It pins Lean 4.34.1 and the Mathlib revision in \texttt{lake-manifest.json}.
+The default target, \texttt{ExplicitTarget}, includes the original
+counterexample and adds the exact rational matrix identities in
+Proposition~\ref{explicitmap}, their equality with the full-unit-lattice
+matching, and equality of the actual Mathlib regulators.
+The closed declarations use only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. The replay audits
+216 named theorems and runs a fresh kernel check of the target and its imports.
+Dedekind zeta function and class-number equality retain their written
+proofs; they are not conclusions of the Lean targets.
+
+For all finite checks run \texttt{python3 -I -S -B verify\_submission.py}.
+The root \texttt{certxiv.json} selects this portable entry point. It checks
+the submitted source hashes and the original source audit, runs
+\texttt{verify.py}, compares the manuscript, Python and Lean tables, and
+runs the independently implemented \texttt{independent\_check.py}.
+The original verifier exhausts all $2^{11}-1$ nonempty column products
+for each sign. The independent checker uses generic polynomial division,
+direct finite square sets and integer determinants, then checks the
+rational matrix and all twelve character-basis vectors.
+\texttt{orthogonal\_map.json} records its complete integer numerator and
+denominator four. These finite checks complement the separate formal
+replay. No computed class group, regulator or conjectural bound is used.
+
+\paragraph{Methodology and AI contribution disclosure.}
+Willy Nilsson directed the project. \mbox{ChatGPT/Codex} did the mathematical
+research, computation, formalization in Lean with Mathlib, and writing.
+Version 1.2 added ChatGPT's independent certificate audit, exact matrix
+description and portable submission replay. Version 1.3 adds the Lean
+proof of the exact matrix formula, its order and full-lattice action,
+and the regulator comparison. The original eighteen Lean modules
+remain unchanged; six new modules extend their conclusions.
+Version 1.4 clarifies the embedding equality and historical context;
+all 24 Lean modules and all 31 proof/build inputs are unchanged from
+version 1.3. This version 1.5 submission draft updates typography, author-field formatting,
+publication history and the verification account; its mathematical statements,
+proofs and certificate data are unchanged. No human expert proof verification
+is claimed.
+
+\paragraph{Recorded verification and prior publication.}
+The local version 1.3 full fresh kernel replay passed, including the
+216-declaration axiom audit. Separately, certXiv recorded TCB-0 for
+\href{https://certxiv.org/abs/certxiv:2612.00070v1}{certxiv:2612.00070v1}
+at repository commit \texttt{f1600f35d675}, in Lean replay job
+\texttt{job-b9173f8a9251}. That venue run built and checked all 24 local
+modules; its log does not claim the local \texttt{--fresh} mode.
+
+On 14 December 2026 the public venue record listed
+\href{https://certxiv.org/abs/certxiv:2612.00070v2}{certxiv:2612.00070v2},
+revised on 13 December, with TCB-0 and 15 of 15 registered declarations
+checked in job \texttt{job-3dbdb9298b09}. Its source commit is
+\texttt{89eecfe158161}. The manuscript source in that record is exactly
+the version 1.4 source preserved in the proof repository. All 31 proof/build
+inputs, including all 24 Lean modules, are byte-identical between the
+version 1.3 source, that version 1.4 source and the 14 December preparation
+baseline \texttt{19a75b2da075}.
+
+This draft is an editorial adaptation of that published certXiv article, whose venue record
+specifies the \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}
+license. The prior editions remain available. The new preparation reran
+the finite checks and rebuilt the manuscript with pdfLaTeX; it did not
+perform a new Lean kernel replay. The recorded machine checks certify
+formal declarations, not novelty, the prose-to-formal correspondence or
+independent human expert review.
+
+\begin{thebibliography}{9}
+\bibitem{BdS} W.~Bosma and B.~de Smit, \emph{On arithmetically equivalent
+number fields of small degree}, ANTS V, LNCS \textbf{2369}, Springer,
+2002, 67--79, especially Theorem~3,
+\href{https://doi.org/10.1007/3-540-45455-1_6}{doi:10.1007/3-540-45455-1\_6}.
+\bibitem{Cruz} J.~Cruz, \emph{Classification of totally real number fields
+via their zeta function, regulator, and log-unit lattice}, 2025,
+\href{https://arxiv.org/abs/2512.03432v2}{arXiv:2512.03432v2}.
+\bibitem{dS} B.~de Smit, \emph{Brauer--Kuroda relations for $S$-class
+numbers}, Acta Arith. \textbf{98} (2001), 133--146,
+\href{https://doi.org/10.4064/aa98-2-3}{doi:10.4064/aa98-2-3}.
+\bibitem{OAI} OpenAI, \emph{The conjectures of Leopoldt and Gross--Kuz'min},
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf}{12 December 2026 release}.
+\bibitem{PARI} The PARI Group, \emph{PARI/GP}, version 2.17.2,
+\href{https://pari.math.u-bordeaux.fr/}{Université de Bordeaux}.
+\end{thebibliography}
+\end{document}

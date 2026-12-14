@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "status": "prepared_locally_not_submitted",
+  "title": "Two nonisomorphic totally real fields with isometric log-unit lattices",
+  "authors": [
+    {
+      "name": "Willy Nilsson",
+      "affiliation": "Independent researcher",
+      "orcid": "0009-0001-8081-528X",
+      "roles": [
+        "Research direction",
+        "Coordination",
+        "Resources",
+        "Authorization"
+      ],
+      "orcid_url": "https://orcid.org/0009-0001-8081-528X"
+    }
+  ],
+  "orcid_status": "Public identifier verified by supervisor in the live venue interface on 14 December 2026.",
+  "ai_contribution": {
+    "systems": [
+      "ChatGPT",
+      "Codex"
+    ],
+    "roles": [
+      "Mathematical research",
+      "Computation",
+      "Lean/Mathlib formalization",
+      "Certificate audit",
+      "Source review",
+      "Manuscript writing and editorial preparation"
+    ],
+    "listed_as_author_or_contributor": false,
+    "disclosed_in_manuscript": true
+  },
+  "abstract": "We construct two totally real fields of degree twelve with isometric log-unit lattices. They are nonisomorphic, which disproves a conjecture of Cruz. Both are biquadratic over the real cubic subfield of the seventh cyclotomic field. A finite certificate proves that the relative-unit orthogonal sums are the full lattices. The construction is unconditional. In compatible embedding coordinates the isometry is an explicit rational orthogonal matrix of order three. Lean verifies the counterexample, the exact matrix formula and its order, and equality of the actual Mathlib regulators.",
+  "category": "Number theory",
+  "keywords": [
+    "number fields",
+    "log-unit lattices",
+    "isometric lattices",
+    "regulators",
+    "Lean",
+    "formal verification"
+  ],
+  "manuscript": "main.tex",
+  "pdf": "main.pdf",
+  "source_archive": "source.zip",
+  "compiler": "pdfLaTeX",
+  "source_archive_members": [
+    "main.tex"
+  ],
+  "lean_attachments": [],
+  "proof_repository": "https://github.com/WillyNilsson/isometric-unit-lattices-lean",
+  "proof_source_commit": "89eecfe1581616e975f68ff172aeda472eaa7bec",
+  "preparation_baseline_commit": "19a75b2da0759f3f6d3324fb5dddc4cf44b0805b",
+  "prior_publication": {
+    "venue": "certXiv",
+    "identifier": "certxiv:2612.00070v2",
+    "url": "https://certxiv.org/abs/certxiv:2612.00070v2",
+    "license": "CC BY 4.0",
+    "status": "Prior published certXiv article; disclosed in manuscript and cover note. Hexagon eligibility is assessed separately by the supervisor.",
+    "type": "published_article",
+    "journal": "certXiv"
+  },
+  "required_before_intake": [
+    "Complete required author contact and human-specific declarations in the live intake form",
+    "Supervisor decision and actual submission receipt"
+  ],
+  "author_agreement_executed": false,
+  "copyright_transfer_executed": false,
+  "external_submission_attempted": false
+}

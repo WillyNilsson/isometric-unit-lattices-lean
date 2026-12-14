@@ -1,0 +1,241 @@
+{
+  "schema": 1,
+  "repository": "WillyNilsson/isometric-unit-lattices-lean",
+  "baseline_commit": "19a75b2da0759f3f6d3324fb5dddc4cf44b0805b",
+  "baseline_tree": "dbf9f556a6c7d235752bc357a4461ebf12c7e1b6",
+  "local_branch": "supervisor/2026-12-14-venue-preparation",
+  "created_utc": "2026-12-14T15:51:37.024353+00:00",
+  "file_count_excluding_this_manifest": 25,
+  "manifest_path": "publication/2026-12-14/FILES.json",
+  "manifest_self_hash": "Excluded to avoid recursive hashing; obtain this committed file from its preparation commit.",
+  "scope": "Additive venue-preparation artifacts only; no existing source or historical receipt modified.",
+  "remote_writes_performed": false,
+  "external_submission_attempted": false,
+  "files": [
+    {
+      "path": "publication/2026-12-14/README.md",
+      "mode": "100644",
+      "kind": "text",
+      "encoding": "utf-8",
+      "bytes": 4336,
+      "sha256": "35e1ee31e1bf075cfcedb3942d5e30028490c59fbca7b877ea4012852a252c8b",
+      "git_blob_sha1": "e2dbe573f0890f4019596793cb97d2c2d11c937d"
+    },
+    {
+      "path": "publication/2026-12-14/claim-audit.md",
+      "mode": "100644",
+      "kind": "text",
+      "encoding": "utf-8",
+      "bytes": 7028,
+      "sha256": "8686a31f00ab3f80698d2ca007ade21bef47c0350faff7c1697edfaf076d49e6",
+      "git_blob_sha1": "d887873c30e74f9077b941e4427d1331d73a1cf3"
+    },
+    {
+      "path": "publication/2026-12-14/claims.json",
+      "mode": "100644",
+      "kind": "text",
+      "encoding": "utf-8",
+      "bytes": 6541,
+      "sha256": "1cf0b532004b7b53383c57d9b3ee682c9e6e8c40573eac1d57e78682e987b987",
+      "git_blob_sha1": "4ccd6a7dcfbc25f24067f686f84039386283d65c"
+    },
+    {
+      "path": "publication/2026-12-14/evidence/finite-replay.json",
+      "mode": "100644",
+      "kind": "text",
+      "encoding": "utf-8",
+      "bytes": 934,
+      "sha256": "d6926146134e79722b314fa7a1882d11fcb9689974b2dc1c41d82d77876f1eb4",
+      "git_blob_sha1": "c796028a31f643522a8fca20609d1524bae3644c"
+    },
+    {
+      "path": "publication/2026-12-14/evidence/finite-replay.log",
+      "mode": "100644",
+      "kind": "text",
+      "encoding": "utf-8",
+      "bytes": 1192,
+      "sha256": "a385fe6e78a8be4650c0fb62394797750c9d008a2de4fc5548dffe39f1ae07b2",
+      "git_blob_sha1": "cd957e81a23ee8c64ef755090b46eb0b587bc023"
+    },
+    {
+      "path": "publication/2026-12-14/evidence/historical-axiom-audit.json",
+      "mode": "100644",
+      "kind": "text",
+      "encoding": "utf-8",
+      "bytes": 710,
+      "sha256": "4f67f1c3a40c27930398b285c89e80122af672c046114f9a733015a3919f5d86",
+      "git_blob_sha1": "40ed7e2ed9650b20dc58eb24522299272146732f"
+    },
+    {
+      "path": "publication/2026-12-14/evidence/manuscript-build.json",
+      "mode": "100644",
+      "kind": "text",
+      "encoding": "utf-8",
+      "bytes": 1088,
+      "sha256": "4d279cdc195387aa4163084e4fe0b0f5cd2d4b3f4d38744731b3e7dad661114b",
+      "git_blob_sha1": "abfbc5c9e524036c2f93e72de0c80b4445bf4eb4"
+    },
+    {
+      "path": "publication/2026-12-14/evidence/manuscript-preservation.json",
+      "mode": "100644",
+      "kind": "text",
+      "encoding": "utf-8",
+      "bytes": 312,
+      "sha256": "6b9c7b44a4fe828263f48d69d63ade2560d7e7cb78bfe742b276e95f40a248d2",
+      "git_blob_sha1": "bfd5ff2b6a393d67280b68289928ec0df9571594"
+    },
+    {
+      "path": "publication/2026-12-14/evidence/pdf-fonts.txt",
+      "mode": "100644",
+      "kind": "text",
+      "encoding": "utf-8",
+      "bytes": 2538,
+      "sha256": "ca5dd9f67fe0f21527a693f537a91631371805a8262362453d1f6a50e9ea6678",
+      "git_blob_sha1": "0c9c3b93eb246d197f3dd08865b27f71bd432dc7"
+    },
+    {
+      "path": "publication/2026-12-14/evidence/pdf-info.txt",
+      "mode": "100644",
+      "kind": "text",
+      "encoding": "utf-8",
+      "bytes": 748,
+      "sha256": "17e2a624fa6466a24abe1c058f81eb42d8c8965d82998543dc4db7c58ed1d769",
+      "git_blob_sha1": "1c8cc04115b26c6c94235a423e14e46c78cb79d3"
+    },
+    {
+      "path": "publication/2026-12-14/evidence/pdflatex-final.log",
+      "mode": "100644",
+      "kind": "text",
+      "encoding": "utf-8",
+      "bytes": 23366,
+      "sha256": "dba51af1643f8a9bc98eac4404708910e32668178590017477598eb121cc7320",
+      "git_blob_sha1": "08f50944f47034ae64549aecb9b1a12b051bfdd9"
+    },
+    {
+      "path": "publication/2026-12-14/evidence/pdflatex-pass-1.log",
+      "mode": "100644",
+      "kind": "text",
+      "encoding": "utf-8",
+      "bytes": 8268,
+      "sha256": "21f56788815c6b65f1a8ad66b5793282e48fc694063d81d18a96bc30604ac0fb",
+      "git_blob_sha1": "3b6148cd95da9fb017c35da3cffabab34198bae9"
+    },
+    {
+      "path": "publication/2026-12-14/evidence/pdflatex-pass-2.log",
+      "mode": "100644",
+      "kind": "text",
+      "encoding": "utf-8",
+      "bytes": 6480,
+      "sha256": "be073e65f96a343b389094e72bac6b4847b386ee2b2ac0ad5a4f51009a08ce5a",
+      "git_blob_sha1": "a5670d7ce4aff02ba7ff9bfcda5c31ef72c6504c"
+    },
+    {
+      "path": "publication/2026-12-14/evidence/render-review.json",
+      "mode": "100644",
+      "kind": "text",
+      "encoding": "utf-8",
+      "bytes": 865,
+      "sha256": "8126269c6646b3ae6f43cd6eb0163660fa9b5807cb1bb4767d44341569bf363f",
+      "git_blob_sha1": "3586fa573eb41d6121b9fd6bba19ab559ee0cb94"
+    },
+    {
+      "path": "publication/2026-12-14/evidence/source-preservation.json",
+      "mode": "100644",
+      "kind": "text",
+      "encoding": "utf-8",
+      "bytes": 3779,
+      "sha256": "fbaae1066fc68f722da08c42f476b0d36b1675c0124a5221b10eae27d6414750",
+      "git_blob_sha1": "f804cd245b265637c684bc80ae024a18467e99cf"
+    },
+    {
+      "path": "publication/2026-12-14/evidence/venue-v2-observation.json",
+      "mode": "100644",
+      "kind": "text",
+      "encoding": "utf-8",
+      "bytes": 1294,
+      "sha256": "0383e1cd68781a8baa22b6c43403b7b1a9e292994611ea4263b2bfab45930617",
+      "git_blob_sha1": "1b2daae0fe8afe3accfb483921ddcfeb2ee7c1d5"
+    },
+    {
+      "path": "publication/2026-12-14/hexagon/build.py",
+      "mode": "100644",
+      "kind": "text",
+      "encoding": "utf-8",
+      "bytes": 3892,
+      "sha256": "62416a6e361c01303422b4c723c026dff94eeda9262a2b6630576d1a843e3e32",
+      "git_blob_sha1": "5a6ff69af01a37d64d23bfe1c3ee22eb52c36f09"
+    },
+    {
+      "path": "publication/2026-12-14/hexagon/cover-note.md",
+      "mode": "100644",
+      "kind": "text",
+      "encoding": "utf-8",
+      "bytes": 2196,
+      "sha256": "2dc8e79f706eeeb4bcf5b5faf231dfb46c1e03ed92df18c8f40e2a691f23cc76",
+      "git_blob_sha1": "d2692b8de883db7e69362df3f01388a50abb67b6"
+    },
+    {
+      "path": "publication/2026-12-14/hexagon/main.pdf",
+      "mode": "100644",
+      "kind": "binary",
+      "encoding": "base64",
+      "bytes": 356125,
+      "sha256": "ba087423001c939928dad8bae191c0132a9703c70499de1aeb443dbdb31e8ff7",
+      "git_blob_sha1": "ea33f62b6a23b5e14dab17d028803e0afaa2f605"
+    },
+    {
+      "path": "publication/2026-12-14/hexagon/main.tex",
+      "mode": "100644",
+      "kind": "text",
+      "encoding": "utf-8",
+      "bytes": 26779,
+      "sha256": "ca7a10b7856f70819ca16e7e2801a049938e7b607fe573fd87cabd1e22d2c056",
+      "git_blob_sha1": "5f2c04bb9f7d7ca8242cd9f94e8a65c614819fa9"
+    },
+    {
+      "path": "publication/2026-12-14/hexagon/source.zip",
+      "mode": "100644",
+      "kind": "binary",
+      "encoding": "base64",
+      "bytes": 11259,
+      "sha256": "bfd074b88c8acbc001418e63ac18c9641f0c2e98e7de1cec7f2267483ebab625",
+      "git_blob_sha1": "f6ef09307407057b49c5c261e6c957d7bd2bbf04"
+    },
+    {
+      "path": "publication/2026-12-14/hexagon/submission-metadata.json",
+      "mode": "100644",
+      "kind": "text",
+      "encoding": "utf-8",
+      "bytes": 2870,
+      "sha256": "ce58acaa47f2a20ef0569145e36af53a0e3e516fe5bfb0b3742a91c0aa0f2a1e",
+      "git_blob_sha1": "3884767472281ee56a40290c56bb96b4cfa69ad5"
+    },
+    {
+      "path": "publication/2026-12-14/palomar-readiness.json",
+      "mode": "100644",
+      "kind": "text",
+      "encoding": "utf-8",
+      "bytes": 4451,
+      "sha256": "6974d951559150a86c23a74f91698ead394ed9cb9908dd4f206e07ccb31d364b",
+      "git_blob_sha1": "166d7cb5b99b5c152f894a6b1d044c94b4d703fb"
+    },
+    {
+      "path": "publication/2026-12-14/palomar-readiness.md",
+      "mode": "100644",
+      "kind": "text",
+      "encoding": "utf-8",
+      "bytes": 3330,
+      "sha256": "83f949e4a137acc16e76081e293a15c3192e00b3e542bf86b926ea27148c2eef",
+      "git_blob_sha1": "8b3102e7038aaefc37aea6f61a291a7a54f3c557"
+    },
+    {
+      "path": "publication/2026-12-14/provenance.json",
+      "mode": "100644",
+      "kind": "text",
+      "encoding": "utf-8",
+      "bytes": 2044,
+      "sha256": "ae12f71969a286cb9f906c811a3c3ea10cf0cbcfaf470d9b5746546c08323731",
+      "git_blob_sha1": "5b586efb9ec3a024fe81c5bba55498d711b79422"
+    }
+  ]
+}

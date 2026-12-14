@@ -1,0 +1,22 @@
+Title:           Two nonisomorphic totally real fields with isometric log-unit lattices
+Subject:         Number fields, full log-unit lattice isometry and formal verification
+Keywords:        number theory, units, lattices, regulators, Lean
+Author:          Willy Nilsson
+Creator:         LaTeX with hyperref
+Producer:        pdfTeX-1.40.26
+CreationDate:    Mon Dec 14 01:00:00 2026 CET
+ModDate:         Mon Dec 14 01:00:00 2026 CET
+Custom Metadata: yes
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           7
+Encrypted:       no
+Page size:       595.276 x 841.89 pts (A4)
+Page rot:        0
+File size:       356125 bytes
+Optimized:       no
+PDF version:     1.7

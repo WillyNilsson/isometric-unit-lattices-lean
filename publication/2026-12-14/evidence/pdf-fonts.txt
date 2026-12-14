@@ -1,0 +1,27 @@
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+FPGKLB+LMRoman17-Regular             Type 1            Custom           yes yes yes     31  0
+SHMQRK+LMRoman12-Regular             Type 1            Custom           yes yes yes     32  0
+BILNTK+LMRoman10-Regular             Type 1            Custom           yes yes yes     33  0
+GOLHJI+LMMathSymbols10-Regular       Type 1            Custom           yes yes yes     34  0
+YHPJGO+LMRoman10-Bold                Type 1            Custom           yes yes yes     35  0
+KYRVZF+LMMathItalic10-Regular        Type 1            Custom           yes yes yes     36  0
+BILNTK+LMRoman10-Regular             Type 1            Custom           yes yes yes     37  0
+CWYVDJ+LMMathItalic8-Regular         Type 1            Custom           yes yes yes     38  0
+YJPSRE+LMMathExtension10-Regular     Type 1            Custom           yes yes yes     39  0
+JFUGMA+LMRoman8-Regular              Type 1            Custom           yes yes yes     40  0
+SOSGWA+LMMathSymbols8-Regular        Type 1            Custom           yes yes yes     41  0
+QZWMKY+MSBM10                        Type 1            Builtin          yes yes yes     42  0
+JZLMER+LMRoman10-Italic              Type 1            Custom           yes yes yes     44  0
+TNWQDR+LMRoman12-Bold                Type 1            Custom           yes yes yes     55  0
+VEBHST+LMMathItalic6-Regular         Type 1            Custom           yes yes yes     57  0
+YHPJGO+LMRoman10-Bold                Type 1            Custom           yes yes yes     69  0
+ONAHZY+LMMathSymbols6-Regular        Type 1            Custom           yes yes yes     70  0
+VQWTPP+LMRoman6-Regular              Type 1            Custom           yes yes yes     71  0
+ZGUXZX+LMMathItalic9-Regular         Type 1            Custom           yes yes yes     78  0
+DNVUYI+LMRoman9-Regular              Type 1            Custom           yes yes yes     79  0
+DNVUYI+LMRoman9-Regular              Type 1            Custom           yes yes yes     80  0
+JBUEEG+LMMathSymbols9-Regular        Type 1            Custom           yes yes yes     81  0
+PRFFKP+LMMono9-Regular               Type 1            Custom           yes yes yes     83  0
+TMHVPV+MSAM10                        Type 1            Builtin          yes yes yes     94  0
+THMRDZ+LMMono10-Regular              Type 1            Custom           yes yes yes     99  0

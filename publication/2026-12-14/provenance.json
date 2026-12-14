@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "work_id": "numberfield-isometric-unit-lattices",
+  "repository": "https://github.com/WillyNilsson/isometric-unit-lattices-lean",
+  "baseline_commit": "19a75b2da0759f3f6d3324fb5dddc4cf44b0805b",
+  "scientific_source_commit": "89eecfe1581616e975f68ff172aeda472eaa7bec",
+  "proof_input_commit": "f1600f35d675316f24d9c144ffa4a9fc833d37e2",
+  "local_branch": "supervisor/2026-12-14-venue-preparation",
+  "prepared_utc": "2026-12-14T15:41:30.498401+00:00",
+  "draft_version": "1.5",
+  "prior_manuscript_version": "1.4",
+  "prior_venue_identifier": "certxiv:2612.00070v2",
+  "prior_venue_url": "https://certxiv.org/abs/certxiv:2612.00070v2",
+  "prior_manuscript_tex_sha256": "53e2d0f87d515a2aac85a187b3ef23747a7f076ae203971736e20e741d6337db",
+  "manuscript_license": {
+    "id": "CC-BY-4.0",
+    "basis": "Existing certXiv v2 venue record; no new license selected.",
+    "scope": "Manuscript, not a new license grant for the proof repository."
+  },
+  "editorial_changes": [
+    "Human author field contains Willy Nilsson with independent-researcher affiliation; AI work remains explicit in the methodology disclosure.",
+    "Use standard Latin Modern fonts and T1 text encoding for an embedded-font pdfLaTeX build; no mathematical body changes.",
+    "Date/version mark this as a separate 1.5 submission draft.",
+    "Verification/history paragraph records current certXiv v2, historical v1 and unchanged proof inputs separately.",
+    "A precise OpenAI Section 15 locator unsupported by the earlier primary-source check was removed; the pinned motivational reference remains.",
+    "No mathematical statement, proof, table or Lean source was edited."
+  ],
+  "new_checks": [
+    "Finite Python replay",
+    "Source/input identity and historical axiom-log examination",
+    "pdfLaTeX manuscript build"
+  ],
+  "new_lean_replay": false,
+  "external_submission": false,
+  "source_code_license": "No repository LICENSE found; historical README explicitly grants no license by that copy.",
+  "human_expert_verification_claimed": false
+}
